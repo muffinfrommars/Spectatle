@@ -22,7 +22,7 @@ function duel(a, b) {
   let defender = {...b};
 
   let currenthitDamage = 0;
-  let isCrit = 
+  let isCrit = hitRoll(attacker.statCrit);
   
 
   attacker.statHP = attacker.statMAXHP;
@@ -31,8 +31,6 @@ function duel(a, b) {
     while (attacker.statHP > 0 && defender.statHP > 0) {
 
       if (hitRoll(attacker.statHit)) {
-
-        isCrit = hitRoll(attacker.statCrit);
 
         if (isCrit) {
         console.log("Critical Hit!");
@@ -55,6 +53,7 @@ function duel(a, b) {
       const temp = attacker;
       attacker = defender;
       defender = temp;
+      isCrit = hitRoll(attacker.statCrit);
     }
 
   return attacker.statHP > 0 ? attacker : defender;
