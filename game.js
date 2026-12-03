@@ -1,7 +1,4 @@
-// Fire Emblem combat simulator using formulas from Fire Emblem: Thracia 776
-
-// function hitDamage: take attacker ATK/MAG - defender DEF/MAG
-// return: int dmg dealt to defender
+// take attacker ATK/MAG - defender DEF/MAG
 function hitDamage(attacker, defender, isCrit) {
   if (isCrit) {
     // Thracia crit formula: (ATK * 2) - Def
@@ -11,11 +8,12 @@ function hitDamage(attacker, defender, isCrit) {
   return Math.max(1, attacker.statATK - defender.statDEF)
 }
 
-// simple function to check if both units still alive
-function bothAlive (attacker, defender) {
+// check if both units alive
+function bothAlive(attacker, defender) {
   return (attacker.statHP > 0 && defender.statHP > 0);
 }
 
+// one instance of attacker striking defender, including crits and misses
 function striker(attacker, defender) {
   if (hitRoll(attacker.statHit)) {
         let isCrit = hitRoll(attacker.statCrit);
@@ -35,7 +33,6 @@ function striker(attacker, defender) {
 }
 
 // function: compares values like hitrate or critrate to a fresh RNG roll capped at 99
-// return: true/false
 function hitRoll(chanceStat) {
   let RNG = Math.floor(Math.random() * 100);
   return (RNG < chanceStat);
@@ -44,7 +41,6 @@ function hitRoll(chanceStat) {
 // function: compares attack speeds, determines if first unit "doubles" the second
 // for now, directly compares speed stats. Later, Attack Speed will be implemented
 // Skills may impact/override this in the future
-// return: true/false
 function canFollowUp(attacker, defender) {
   // Thracia double formula: Attacker AS > Defender AS + 4
   let oppSpd = (defender.statSPD + 4);
