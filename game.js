@@ -1,4 +1,4 @@
-let verbose = true;
+let verbose = false;
 
 // function using var verbose to dis/able console output quickly
 function log(...args) {
@@ -112,5 +112,16 @@ function duel(a, b) {
 
 const Finn = { name: "Finn", statMAXHP: 48, statHP: null, statATK: 11, statSPD: 12, statDEF: 8, statRES: 6, statHit: 67, statCrit: 8 };
 const Osian = { name: "Osian", statMAXHP: 53, statHP: null, statATK: 13, statSPD: 7, statDEF: 7, statRES: 6, statHit: 80, statCrit: 5 };
+const debugCount = {Finn: 0, Osian: 0}
 
-console.log(duel(Finn, Osian).name);
+for (let i = 0; i < 1000; i++) {
+  let winner = duel(Finn, Osian);
+  if (winner.name === Finn.name) {
+    debugCount.Finn++
+  }
+  else {
+    debugCount.Osian++
+  }
+}
+
+console.log(debugCount);
