@@ -1,3 +1,12 @@
+let verbose = true;
+
+// function using var verbose to dis/able console output quickly
+function log(...args) {
+  if (verbose) {
+    console.log(...args);
+  }
+}
+
 // take attacker ATK/MAG - defender DEF/MAG
 function hitDamage(attacker, defender, isCrit) {
   if (isCrit) {
@@ -19,16 +28,16 @@ function striker(attacker, defender) {
         let isCrit = hitRoll(attacker.statCrit);
 
         if (isCrit) {
-        console.log("Critical Hit!");
+        log("Critical Hit!");
         }
 
         let currenthitDamage = (hitDamage(attacker, defender, isCrit));
         defender.statHP -= currenthitDamage;
-        console.log(attacker.name, " attacks for ", currenthitDamage);
+        log(attacker.name, " attacks for ", currenthitDamage);
         }
 
       else {
-         console.log(attacker.name, " misses!");
+         log(attacker.name, " misses!");
       }
 }
 
@@ -59,8 +68,8 @@ function duel(a, b) {
   let canDouble = 0;
 
     while (bothAlive(attacker, defender) === true) {
-      console.log("Current Round: ", roundNum);
-      console.log(attacker.name, " initiates");
+      log("Current Round: ", roundNum);
+      log(attacker.name, " initiates");
       
       // Attacker first
       striker(attacker, defender);
@@ -74,7 +83,7 @@ function duel(a, b) {
         if (bothAlive(attacker, defender)) {
         canDouble = canFollowUp(attacker, defender);
         if (canDouble) {
-          console.log(attacker.name, " follows up");
+          log(attacker.name, " follows up");
           striker(attacker, defender);
             }
           }
@@ -83,12 +92,12 @@ function duel(a, b) {
         if (bothAlive(attacker, defender)) {
           canDouble = canFollowUp(defender, attacker);
           if (canDouble) {
-            console.log(defender.name, " follows up");
+            log(defender.name, " follows up");
             striker(defender, attacker);
           }
         }
     }
-      console.log(attacker.name, "'s remaining HP: ", Math.max(0,attacker.statHP),
+      log(attacker.name, "'s remaining HP: ", Math.max(0,attacker.statHP),
         " ", defender.name, "'s remaining HP: ", Math.max(0,defender.statHP));
 
       // swap roles for next turn
