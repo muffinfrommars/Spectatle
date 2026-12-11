@@ -28,10 +28,7 @@ unique combat skills: charm, nihil, renewal
 
 // lvl%
 function procPavise(attacker) {
-    if(hitroll100(attacker.statLVL)) {
-        return true;
-    }
-    return false;
+    return hitroll100(attacker.statLVL)
 }
 
 // if defending
@@ -42,8 +39,8 @@ function procWrath(attacker) {
     return false;
 }
 
-// if defending - identical to procWrath but in fe5 the skills dont stack
-function procVantage(attacker {
+// if defending - identical to procWrath but in fe5 the skills dont stack, so maybe diff check for now
+function procVantage(attacker) {
     if(attacker.initiate === false) {
         return true;
     }
@@ -52,35 +49,23 @@ function procVantage(attacker {
 
 // AS %
 function procAdept(attacker) {
-    if(hitroll100(attacker.statAS)) {
-        return true;
-    }
-    return false;
+    return hitroll100(attacker.statAS)
 }
 
 // Luck*3%
 function procMiracle(attacker) {
     let proccalcMiracle = (attacker.statLCK * 3);
-    if(hitroll100(proccalcMiracle)) {
-        return true;
-    }
-    return false;
+    	return hitroll100(proccalcMiracle)
 }
 
 // if attacker AS & current HP > defenders
 function procCharge(attacker, defender) {
-    if ((attacker.statAS > defender.statAS) && (attacker.statHP > defender.statHP)) {
-        return true;
-    }
-    return false;
+    return (attacker.statAS > defender.statAS) && (attacker.statHP > defender.statHP)
 }
 
 // Luna/Sol/Astra have skill % proc rates
 function procLunaSolAstra(attacker) {
-    if(hitroll100(attacker.statSKL)) {
-        return true;
-    }
-    return false;
+    return hitroll100(attacker.statSKL)
 }
 
 Idea: Allies in the crowd witnessing the battle can provide bonuses such as support or Charm
