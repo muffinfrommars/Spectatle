@@ -47,19 +47,17 @@ function calcCritAvo(unitLck) {
 
 // take attacker ATK/MAG - defender DEF/MAG
 // also takes into account criticals
-function hitDamage(attacker, defender) {
+function hitDamage(attacker, defender, isCrit) {
 
-  let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
   let isMag = attacker.usesMag;
 
   // Magic Attack Calculations
   if (isMag) {
     if (isCrit) {
       // Thracia crit formula: (ATK * 2) - Res
-      return Math.max(1, (2 * attacker.statMAG) - defender.statMAG)
+      return Math.max(1, (2 * attacker.statATK) - defender.statMAG)
     }
-
-    return Math.max(1, attacker.statMAG - defender.statMAG)
+    return Math.max(1, attacker.statATK - defender.statMAG)
   }
 
   // Physical Attack Calculations
@@ -68,7 +66,6 @@ function hitDamage(attacker, defender) {
       // Thracia crit formula: (ATK * 2) - Def
       return Math.max(1, (2 * attacker.statATK) - defender.statDEF)
     }
-
     return Math.max(1, attacker.statATK - defender.statDEF)
   }
 }
@@ -91,14 +88,14 @@ function detectRange(attackerrange, defenderrange) {
 // one instance of attacker striking defender, including crits and misses
 // will use different formulas depending on if targeting DEF or RES
 function singleRound(attacker, defender) {
-  if (hitRoll(attacker, defender)) {
-    let isCrit = hitRoll100(attacker.statCrit);
+  let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
 
+  if (hitRoll(attacker, defender)) {
     if (isCrit) {
       log("Critical Hit!");
     }
 
-    let currenthitDamage = (hitDamage(attacker, defender, isCrit, attacker.usesMag));
+    let currenthitDamage = (hitDamage(attacker, defender, isCrit));
     defender.statHP -= currenthitDamage;
     log(attacker.name, " attacks for ", currenthitDamage);
   }
@@ -144,13 +141,16 @@ function canFollowUp(attacker, defender) {
 }
 
 // function duel: from Max HP until one unit drops to 0
-function duel() {
+function duel(unit1, unit2) {
 
   let debuginfo = true;
+  attacker = unit1;
+  defender = unit2;
 
-  let attacker = { ...units[getRandomUnit()] };
 
-  let defenderID; // prevents the same unit from being assigned twice
+  attacker = { ...units[getRandomUnit()] };
+
+  defenderID; // prevents the same unit from being assigned twice
   do {
     defenderID = getRandomUnit();
   } while (defenderID === attacker.id);
@@ -158,22 +158,27 @@ function duel() {
 
   attacker.class = getRandomClass();
   attacker.weapon = getRandomWeapon();
-  defender.class = getRandomClass();
-  defender.weapon = getRandomWeapon();
+  
   attacker.statHP = (attacker.statBaseHP + attacker.class.statBaseHP);
   attacker.statMAXHP = attacker.statHP
+  attacker.statDEF = attacker.statDEF + attacker.class.statDEF;  
+  attacker.statSPD = attacker.statSPD + attacker.class.statSPD;  
+  attacker.statSKL = attacker.statSKL + attacker.class.statSKL;  
+  attacker.statBLD = attacker.statBLD + attacker.class.statBLD;
+  attacker.statCrit = calcCrit(attacker.statSKL, attacker.weapon.crit);
+  attacker.statCritAvo = calcCritAvo(attacker.statLCK);
+  
+  defender.class = getRandomClass();
+  defender.weapon = getRandomWeapon();
+
   defender.statHP = (defender.statBaseHP + defender.class.statBaseHP);
   defender.statMAXHP = defender.statHP
-  attacker.statCrit = calcCrit(attacker.statSKL, attacker.weapon.crit);
+  defender.statDEF += defender.class.statDEF;  
+  defender.statSPD += defender.class.statSPD;  
+  defender.statSKL += defender.class.statSKL;  
+  defender.statBLD += defender.class.statBLD;  
   defender.statCrit = calcCrit(defender.statSKL, defender.weapon.crit);
-  attacker.statCritAvo = calcCritAvo(attacker.statLCK);
   defender.statCritAvo = calcCritAvo(defender.statLCK);
-  
-  attacker.statDEF += attacker.class.statDEF;  
-  attacker.statSPD += attacker.class.statSPD;  
-  attacker.statSKL += attacker.class.statSKL;  
-  attacker.statLCK += attacker.class.statLCK;  
-  attacker.statBLD += attacker.class.statBLD;  
 
   // if range = 2 and weapons are dynamic, use mag formula
   // or, if magic
@@ -205,10 +210,10 @@ function duel() {
     defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, defender.usesMag);
   }
 
-  attacker.statHit = calcHit(attacker.weapon.hit, attacker.statSKL, attacker.statLCK);
-  attacker.statAvo = calcAvo(attacker.statAS, attacker.statLCK);
-  defender.statHit = calcHit(defender.weapon.hit, defender.statSKL, defender.statLCK);
-  defender.statAvo = calcAvo(defender.statAS, defender.statLCK);
+  attacker.statHit = calcHit(attacker);
+  attacker.statAvo = calcAvo(attacker);
+  defender.statHit = calcHit(defender);
+  defender.statAvo = calcAvo(defender);
 
   let roundNum = 1;
 
@@ -265,7 +270,7 @@ function simulateDuels(unit1, unit2, iterations = 1000) {
   };
 
   for (let i = 0; i < iterations; i++) {
-    let winner = duel();
+    let winner = duel(unit1, unit2);
     debugCount[winner.name]++;
   }
 
