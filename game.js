@@ -123,7 +123,7 @@ function canFollowUp(attacker, defender) {
 // function duel: from Max HP until one unit drops to 0
 function duel(a, b) {
 
-  let debuginfo = false;
+  let debuginfo = true;
   let attacker = a;
   let defender = b;
 
@@ -134,8 +134,7 @@ function duel(a, b) {
     debugUnit(defender, "DEFENDER");
   }
 
-  while (bothAlive((attacker, defender) === true) && roundNum < 100) {
-    log("Current Round: ", roundNum);
+  while (bothAlive(attacker, defender) === true && roundNum < 100) {    log("Current Round: ", roundNum);
     log(attacker.name, " initiates");
 
     // Attacker first
@@ -267,15 +266,15 @@ function simulateDuels(spec1, spec2, iterations = 1000) {
 }
 
 let FirstUnit = {
-    unit: "Leif",
-    class: "Lord",
-    weapon: "Light Brand"
+    unit: "Ronan",
+    class: "Archer",
+    weapon: "Short Sword"
 };
 
 let SecondUnit = {
-    unit: "Finn",
-    class: "GreatKnight",
-    weapon: "Meisterschwert"
+    unit: "Leif",
+    class: "Prince",
+    weapon: "Iron Sword"
 };
 
 simulateDuels(FirstUnit, SecondUnit, 1);
