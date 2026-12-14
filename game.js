@@ -24,17 +24,34 @@
   // WepHit + (Skill × 2) + Lck
   // TODO: Charm, Leaderhsip, Support, WeaponTriangle
   function calcHit(weaponhit, unitSKL, unitLCK) {
-    return (attacker.weapon.statHit + (attacker.statSKL * 2) + attacker.statLCK);
+    return (weaponhit + (unitSKL * 2) + unitLCK);
   }
 
   // (AS × 2) + Luck
   // TODO: Support + Leadership + Charm + Terrain Bonus
   function calcAvo(unitAS, unitLCK) {
-    return ((attacker.statAS * 2) + attacker.statLCK);
+    return ((unitAS * 2) + unitLCK);
+  }
+
+  // Skl + WepCrit
+  // TODO: Support
+  function calcCrit(unitSkl, wepCrit) {
+    return (unitSkl + wepCrit /*+ Support*/);
+  }
+
+  // (Lck / 2) + WepCrit 
+  // TODO: Support
+  function calcCritAvo(unitLck) {
+    return ((unitLck / 2) /*+ Support*/);
   }
 
   // take attacker ATK/MAG - defender DEF/MAG
-  function hitDamage(attacker, defender, isCrit, isMag) {
+  // also takes into account criticals
+  function hitDamage(attacker, defender) {
+
+  let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
+  let isMag = attacker.usesMag;
+
   // Magic Attack Calculations
   if (isMag) {
     if (isCrit) {
@@ -74,15 +91,14 @@
   // one instance of attacker striking defender, including crits and misses
   // will use different formulas depending on if targeting DEF or RES
   function singleRound(attacker, defender) {
-  let isMag = weapon.weaponMag;
-  if (hitRoll(attacker.statHit)) {
+  if (hitRoll(attacker, defender)) {
     let isCrit = hitRoll100(attacker.statCrit);
 
     if (isCrit) {
       log("Critical Hit!");
     }
 
-    let currenthitDamage = (hitDamage(attacker, defender, isCrit, isMag));
+    let currenthitDamage = (hitDamage(attacker, defender, isCrit, attacker.usesMag));
     defender.statHP -= currenthitDamage;
     log(attacker.name, " attacks for ", currenthitDamage);
   }
@@ -102,25 +118,6 @@
   function hitRoll100(chanceStat) {
   let RNG = (Math.floor(Math.random() * 101));
   return (RNG < chanceStat);
-  }
-
-  // determines if weapon is magic or not, defaults to false for phys atk
-  function magCheck(weapon, distance) {
-  switch (weapon.range) {
-      case 1:
-      case 2:
-      case 3:
-          return false; // Physical
-
-      case 4:
-          return true; // Magical
-
-      case 5:
-          return distance === 2; // Magical at range 2
-
-      default:
-          return false;
-  }
   }
 
   // calculates and returns unit AS, defaults to phys AS calculation
@@ -157,7 +154,7 @@
         defenderID = getRandomUnit();
     } while (defenderID === attacker.id);
 
-  let defender = { ...units[getRandomUnit()] };
+  let defender = { ...units[defenderID] };
   let debuginfo = true;
 
   attacker.class = getRandomClass();
@@ -165,7 +162,13 @@
   defender.class = getRandomClass();
   defender.weapon = getRandomWeapon();
   attacker.statHP = (attacker.statBaseHP + attacker.class.statBaseHP);
+  attacker.statMAXHP = attacker.statHP
   defender.statHP = (defender.statBaseHP + defender.class.statBaseHP);
+  defender.statMAXHP = defender.statHP
+  attacker.statCrit = calcCrit(attacker.statSKL. attacker.weapon.crit);
+  defender.statCrit = calcCrit(defender.statSKL. defender.weapon.crit);
+  attacker.statCritAvo = calcCritAvo(attacker.statLCK);
+  defender.statCritAvo = calcCritAvo(defender.statLCK);
 
   // if range = 2 and weapons are dynamic, use mag formula
   // or, if magic
@@ -197,16 +200,16 @@
     defender.usesMag = false;
   }
 
-  attacker.statHit = calcHit(attacker.weapon.statHit, attacker.statSKL, attacker.statLCK);
+  attacker.statHit = calcHit(attacker.weapon.hit, attacker.statSKL, attacker.statLCK);
   attacker.statAvo = calcAvo(attacker.statAS, attacker.statLCK);
-  defender.statHit = calcHit(defender.weapon.statHit, defender.statSKL, defender.statLCK);
+  defender.statHit = calcHit(defender.weapon.hit, defender.statSKL, defender.statLCK);
   defender.statAvo = calcAvo(defender.statAS, defender.statLCK);
 
   let roundNum = 1;
 
   if (debuginfo) {
-    debugUnit(attacker, "ATTACKER");
-    debugUnit(defender, "DEFENDER");
+    debugUnit(unit, "ATTACKER");
+    debugUnit(unit, "DEFENDER");
   }
 
   while (bothAlive(attacker, defender) === true) {
