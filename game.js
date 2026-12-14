@@ -1,16 +1,8 @@
-let verbose = false;
-
 import { units } from './data/units.js';
 import { weapons } from './data/weapons.js';
 import { classes } from './data/classes.js';
-import './data/debug.js';
-
-// function using var verbose to dis/able console output quickly
-function log(...args) {
-  if (verbose) {
-    console.log(...args);
-  }
-}
+import { log } from './data/debug.js';
+import { debugUnit } from './data/debug.js';
 
 // randomly pick a unit from unit table
 function getRandomUnit() {
@@ -56,6 +48,16 @@ function hitDamage(attacker, defender, isCrit, isMag) {
 // check if both units alive
 function bothAlive(attacker, defender) {
   return (attacker.statHP > 0 && defender.statHP > 0);
+}
+
+// determines if combat will be fought in close range or far. close takes priority
+// does NOT determine hit formulas
+function detectRange(attackerrange, defenderrange) {
+  // if none are melee
+  if (attackerrange != 1 && defenderrange != 1) {
+    return 2;
+  }
+  return 1;
 }
 
 // one instance of attacker striking defender, including crits and misses
@@ -136,7 +138,7 @@ function canFollowUp(attacker, defender) {
 // function duel: from Max HP until one unit drops to 0
 function duel() {
 
-    let attacker = { ...units.find(unit => unit.id === getRandomUnit()) };
+    let attacker = units[getRandomUnit()];
 
     let defenderID; // pprevents the same unit from being assigned twice
 
@@ -144,7 +146,7 @@ function duel() {
         defenderID = getRandomUnit();
     } while (defenderID === attacker.id);
 
-  let defender = { ...units.find(unit => unit.id === defenderID) };
+  let defender = units[getRandomUnit()];
   let debuginfo = true;
 
   attacker.class = getRandomClass();
@@ -154,13 +156,40 @@ function duel() {
   attacker.statHP = (attacker.statBaseHP + attacker.class.statBaseHP);
   defender.statHP = (defender.statBaseHP + defender.class.statBaseHP);
 
-  let magCheck = checkWepType(attacker.weapon);
-  attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, magCheck);
-  magCheck = checkWepType(defender.weapon);
-  defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, magCheck);
+  // if range = 2 and weapons are dynamic, use mag formula
+  // or, if magic
+  let combatRange = detectRange(attacker.weapon.range, defender.weapon.range);
+
+  if ((combatRange === 2 && attacker.weapon.range === 5) || attacker.weapon.range === 4) {
+    // magic formulas
+    attacker.statATK = (attacker.statMAG + attacker.class.statMAG + attacker.weapon.might);
+    attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, true);
+
+  }
+  
+  else {
+    // physical formulas
+      attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
+      attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, false);
+
+  }
+
+  if ((combatRange === 2 && defender.weapon.range === 5) || defender.weapon.range === 4) {
+    defender.statATK = (defender.statMAG + defender.class.statMAG + defender.weapon.might);
+    defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, true);
+
+  }
+  
+  else {
+      attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
+      attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, false);
+
+  }
+
+  hitType = magCheck(defender.weapon);
+  defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, hitType);
 
   let roundNum = 1;
-  let canDouble = 0;
 
   if (debuginfo) {
     debugUnit(attacker, "ATTACKER");
@@ -181,8 +210,7 @@ function duel() {
 
       // Attacker Follow-up, if applicable
       if (bothAlive(attacker, defender)) {
-        canDouble = canFollowUp(attacker, defender);
-        if (canDouble) {
+        if (canFollowUp(attacker, defender)) {
           log(attacker.name, " follows up");
           singleRound(attacker, defender);
         }
@@ -190,8 +218,7 @@ function duel() {
 
       // Defender Follow-up, if applicable
       if (bothAlive(attacker, defender)) {
-        canDouble = canFollowUp(defender, attacker);
-        if (canDouble) {
+        if (canFollowUp(defender, attacker)) {
           log(defender.name, " follows up");
           singleRound(defender, attacker);
         }
@@ -224,5 +251,6 @@ function simulateDuels(unit1, unit2, iterations = 1000) {
     console.log(debugCount);
     return debugCount;
 }
-
-simulateDuels(First, Second, 5000);
+let First = { name: First };
+let Second = { name: Second };
+simulateDuels(First, Second, 1000);

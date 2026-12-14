@@ -1,3 +1,11 @@
+let verbose = false;
+// function using var verbose to dis/able console output quickly
+export function log(...args) {
+  if (verbose) {
+    console.log(...args);
+  }
+}
+
 export function debugUnit(unit, label) {
     log(`========== ATTACKER ==========`);
     log(`Name: ${attacker.name}`);
