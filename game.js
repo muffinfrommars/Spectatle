@@ -1,7 +1,9 @@
 import { units } from './data/units.js';
 import { weapons } from './data/weapons.js';
 import { classes } from './data/classes.js';
-import { log, debugUnit } from './data/debug.js';
+import { setVerbose, log, debugUnit } from './data/debug.js';
+
+setVerbose(true);
 
 // randomly pick a unit from unit table
 function getRandomUnit() {
@@ -41,8 +43,8 @@ function calcCrit(unit) {
 
 // (Lck / 2) + WepCrit 
 // TODO: Support
-function calcCritAvo(unit) {
-  return (Math.floor(unit.statLCK / 2) /*+ Support*/);
+function calcCritAvo(unitLCK) {
+  return (Math.floor(unitLCK / 2) /*+ Support*/);
 }
 
 // take attacker ATK/MAG - defender DEF/MAG
@@ -89,7 +91,7 @@ function detectRange(attackerrange, defenderrange) {
 // will use different formulas depending on if targeting DEF or RES
 function singleRound(attacker, defender) {
   let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
-  let hitChance = (attacker.statHit - defender.statAvo);
+  let hitChance = Math.max(0,(attacker.statHit - defender.statAvo));
 
   if (hitRoll(hitChance)) {
     if (isCrit) {
@@ -120,17 +122,12 @@ function hitRoll100(chanceStat) {
 
 // calculates and returns unit AS, defaults to phys AS calculation
 function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
-  let ATKSPD = 0;
   if (isMag) {
     // mag wep calculation
-    ATKSPD = Math.max(0, (unitSPD - weaponweight));
+    return Math.max(0, (unitSPD - weaponweight));
   }
-  else {
     // phys wep calculation
-    ATKSPD = Math.max(0, unitSPD - Math.max(0, weaponweight - unitBLD));
-  }
-
-  return ATKSPD;
+    return Math.max(0, unitSPD - Math.max(0, weaponweight - unitBLD));
 }
 
 // determines if attacker can follow up based on AS comparison
@@ -147,76 +144,6 @@ function duel(a, b) {
   let debuginfo = true;
   let attacker = a;
   let defender = b;
-
-
-  attacker = { ...units[getRandomUnit()] };
-
-  let defenderID; // prevents the same unit from being assigned twice
-  do {
-    defenderID = getRandomUnit();
-  } while (defenderID === attacker.id);
-  defender = { ...units[defenderID] };
-
-  attacker.class = getRandomClass();
-  attacker.weapon = getRandomWeapon();
-  
-  attacker.statHP = (attacker.statBaseHP + attacker.class.statBaseHP);
-  attacker.statMAXHP = attacker.statHP
-  attacker.statDEF = attacker.statDEF + attacker.class.statDEF;  
-  attacker.statMAG = attacker.statMAG + attacker.class.statMAG;  
-  attacker.statSPD = attacker.statSPD + attacker.class.statSPD;  
-  attacker.statSKL = attacker.statSKL + attacker.class.statSKL;  
-  attacker.statBLD = attacker.statBLD + attacker.class.statBLD;
-  attacker.statCrit = calcCrit(attacker);
-  attacker.statCritAvo = calcCritAvo(attacker);
-  
-  defender.class = getRandomClass();
-  defender.weapon = getRandomWeapon();
-
-  defender.statHP = (defender.statBaseHP + defender.class.statBaseHP);
-  defender.statMAXHP = defender.statHP
-  defender.statDEF = defender.statDEF + defender.class.statDEF;
-  defender.statMAG = defender.statMAG + defender.class.statMAG;  
-  defender.statSPD = defender.statSPD + defender.class.statSPD;  
-  defender.statSKL = defender.statSKL + defender.class.statSKL;  
-  defender.statBLD = defender.statBLD + defender.class.statBLD;
-  defender.statCrit = calcCrit(defender);
-  defender.statCritAvo = calcCritAvo(defender);
-
-  // if range = 2 and weapons are dynamic, use mag formula
-  // or, if magic
-  let combatRange = detectRange(attacker.weapon.range, defender.weapon.range);
-
-  if ((combatRange === 2 && attacker.weapon.range === 5) || attacker.weapon.range === 4) {
-    // magic formulas
-    attacker.usesMag = true;
-    attacker.statATK = (attacker.statMAG + attacker.class.statMAG + attacker.weapon.might);
-    attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, attacker.usesMag);
-  }
-
-  else {
-    // physical formulas
-    attacker.usesMag = false;
-    attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
-    attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, attacker.usesMag);
-  }
-
-  if ((combatRange === 2 && defender.weapon.range === 5) || defender.weapon.range === 4) {
-    defender.usesMag = true;
-    defender.statATK = (defender.statMAG + defender.class.statMAG + defender.weapon.might);
-    defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, defender.usesMag);
-  }
-
-  else {
-    defender.usesMag = false;
-    defender.statATK = (defender.statSTR + defender.class.statSTR + defender.weapon.might);
-    defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, defender.usesMag);
-  }
-
-  attacker.statHit = calcHit(attacker);
-  attacker.statAvo = calcAvo(attacker);
-  defender.statHit = calcHit(defender);
-  defender.statAvo = calcAvo(defender);
 
   let roundNum = 1;
 
@@ -266,20 +193,107 @@ function duel(a, b) {
   return attacker.statHP > 0 ? attacker : defender;
 }
 
-function simulateDuels(unit1, unit2, iterations = 1000) {
-  const debugCount = {
-    [unit1.name]: 0,
-    [unit2.name]: 0
-  };
+function pickFrom(list, name) {
 
-  for (let i = 0; i < iterations; i++) {
-    let winner = duel(unit1, unit2);
-    debugCount[winner.name]++;
-  }
+    // No name specified: select randomly
+    if (name === undefined) {
+        const randomIndex = Math.floor(Math.random() * list.length);
+        return list[randomIndex];
+    }
 
-  console.log(debugCount);
-  return debugCount;
+    // Name specified: find matching entry
+    const result = list.find(item =>
+        item.name.trim().toLowerCase() === name.trim().toLowerCase()
+    );
+
+    // Throw error if name doesn't exist
+    if (!result) {
+        throw new Error(`Unknown name: ${name}`);
+    }
+
+    return result;
 }
-let FirstUnit = { name: First };
-let SecondUnit = { name: Second };
+
+function buildFighter(spec = {}) {
+
+    let fighter = { ...pickFrom(units, spec.unit?.name ?? spec.unit) };
+
+    fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
+    fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
+
+    // Initialize HP
+    fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
+    fighter.statMAXHP = fighter.statHP;
+
+    // Apply class bonuses
+    fighter.statSTR += fighter.class.statSTR;
+    fighter.statMAG += fighter.class.statMAG;
+    fighter.statSKL += fighter.class.statSKL;
+    fighter.statSPD += fighter.class.statSPD;
+    fighter.statDEF += fighter.class.statDEF;
+    fighter.statBLD += fighter.class.statBLD;
+
+    // Calculate combat stats
+    fighter.statCrit = calcCrit(fighter);
+    fighter.statCritAvo = calcCritAvo(fighter.statLCK);
+
+    let combatRange = 1;
+
+    fighter.usesMag = fighter.weapon.range === 4 ||
+        (fighter.weapon.range === 5 && combatRange === 2);
+
+    fighter.statATK = fighter.usesMag
+        ? fighter.statMAG + fighter.weapon.might
+        : fighter.statSTR + fighter.weapon.might;
+
+    fighter.statAS = calcAS(
+        fighter.statSPD,
+        fighter.weapon.weight,
+        fighter.statBLD,
+        fighter.usesMag
+    );
+
+    fighter.statHit = calcHit(fighter);
+    fighter.statAvo = calcAvo(fighter);
+
+    return fighter;
+}
+
+function simulateDuels(spec1, spec2, iterations = 1000) {
+
+    const debugCount = {};
+
+    for (let i = 0; i < iterations; i++) {
+
+        let fighter1 = buildFighter(spec1);
+        let fighter2 = buildFighter(spec2);
+
+        // Prevent accidental random mirror matches
+        if (!spec1.unit && !spec2.unit) {
+            while (fighter1.id === fighter2.id) {
+                fighter2 = buildFighter(spec2);
+            }
+        }
+
+        let winner = duel(fighter1, fighter2);
+
+        debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
+    }
+
+    console.log(debugCount);
+    return debugCount;
+}
+
+let FirstUnit = {
+    unit: "Leif",
+    class: "Lord",
+    weapon: "Light Brand"
+};
+
+let SecondUnit = {
+    unit: "Finn",
+    class: "GreatKnight",
+    weapon: "Meisterschwert"
+};
+
 simulateDuels(FirstUnit, SecondUnit, 1000);

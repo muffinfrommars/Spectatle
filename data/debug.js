@@ -1,14 +1,17 @@
-let verbose = false;
-// function using var verbose to dis/able console output quickly
+let verbose = true;
+
+export function setVerbose(value) {
+    verbose = value;
+}
+
 export function log(...args) {
-  if (verbose) {
-    console.log(...args);
-  }
+    if (verbose) {
+        console.log(...args);
+    }
 }
 
 export function debugUnit(unit, label) {
-    log(`========== UNIT ==========`);
-    log(`Name: ${unit.name}`);
+log(`========== ${label ?? "UNIT"} ==========`);    log(`Name: ${unit.name}`);
 
     // Unit Stats
     log(`--- Unit Stats ---`);
