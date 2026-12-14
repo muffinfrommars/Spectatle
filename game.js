@@ -1,29 +1,40 @@
-import { units } from './data/units.js';
-import { weapons } from './data/weapons.js';
-import { classes } from './data/classes.js';
-import { log } from './data/debug.js';
-import { debugUnit } from './data/debug.js';
+  import { units } from './data/units.js';
+  import { weapons } from './data/weapons.js';
+  import { classes } from './data/classes.js';
+  import { log, debugUnit } from './data/debug.js';
 
-// randomly pick a unit from unit table
-function getRandomUnit() {
+  // randomly pick a unit from unit table
+  function getRandomUnit() {
     const randomIndex = Math.floor(Math.random() * units.length);
     return units[randomIndex].id;
-}
+  }
 
-// randomly assign a weapon to unit
-function getRandomWeapon() {
+  // randomly assign a weapon to unit
+  function getRandomWeapon() {
     const randomIndex = Math.floor(Math.random() * weapons.length);
     return weapons[randomIndex];
-}
+  }
 
-// randomly assign a class to unit
-function getRandomClass() {
+  // randomly assign a class to unit
+  function getRandomClass() {
     const randomIndex = Math.floor(Math.random() * classes.length);
     return classes[randomIndex];
-}
+  }
 
-// take attacker ATK/MAG - defender DEF/MAG
-function hitDamage(attacker, defender, isCrit, isMag) {
+  // WepHit + (Skill × 2) + Lck
+  // TODO: Charm, Leaderhsip, Support, WeaponTriangle
+  function calcHit(weaponhit, unitSKL, unitLCK) {
+    return (attacker.weapon.statHit + (attacker.statSKL * 2) + attacker.statLCK);
+  }
+
+  // (AS × 2) + Luck
+  // TODO: Support + Leadership + Charm + Terrain Bonus
+  function calcAvo(unitAS, unitLCK) {
+    return ((attacker.statAS * 2) + attacker.statLCK);
+  }
+
+  // take attacker ATK/MAG - defender DEF/MAG
+  function hitDamage(attacker, defender, isCrit, isMag) {
   // Magic Attack Calculations
   if (isMag) {
     if (isCrit) {
@@ -43,26 +54,26 @@ function hitDamage(attacker, defender, isCrit, isMag) {
 
     return Math.max(1, attacker.statATK - defender.statDEF)
   }
-}
+  }
 
-// check if both units alive
-function bothAlive(attacker, defender) {
+  // check if both units alive
+  function bothAlive(attacker, defender) {
   return (attacker.statHP > 0 && defender.statHP > 0);
-}
+  }
 
-// determines if combat will be fought in close range or far. close takes priority
-// does NOT determine hit formulas
-function detectRange(attackerrange, defenderrange) {
+  // determines if combat will be fought in close range or far. close takes priority
+  // does NOT determine hit formulas
+  function detectRange(attackerrange, defenderrange) {
   // if none are melee
   if (attackerrange != 1 && defenderrange != 1) {
     return 2;
   }
   return 1;
-}
+  }
 
-// one instance of attacker striking defender, including crits and misses
-// will use different formulas depending on if targeting DEF or RES
-function singleRound(attacker, defender) {
+  // one instance of attacker striking defender, including crits and misses
+  // will use different formulas depending on if targeting DEF or RES
+  function singleRound(attacker, defender) {
   let isMag = weapon.weaponMag;
   if (hitRoll(attacker.statHit)) {
     let isCrit = hitRoll100(attacker.statCrit);
@@ -79,22 +90,22 @@ function singleRound(attacker, defender) {
   else {
     log(attacker.name, " misses!");
   }
-}
+  }
 
-// rolls for hit, generates a roll 1-99 inclusive
-function hitRoll(chanceStat) {
+  // rolls for hit, generates a roll 1-99 inclusive
+  function hitRoll(chanceStat) {
   let RNG = (Math.floor(Math.random() * 99 + 1));
   return (RNG < chanceStat);
-}
+  }
 
-// roll check for values other than hit, such as crit. 0-100 inclusive
-function hitRoll100(chanceStat) {
+  // roll check for values other than hit, such as crit. 0-100 inclusive
+  function hitRoll100(chanceStat) {
   let RNG = (Math.floor(Math.random() * 101));
   return (RNG < chanceStat);
-}
+  }
 
-// determines if weapon is magic or not, defaults to false for phys atk
-function magCheck(weapon, distance) {
+  // determines if weapon is magic or not, defaults to false for phys atk
+  function magCheck(weapon, distance) {
   switch (weapon.range) {
       case 1:
       case 2:
@@ -110,10 +121,10 @@ function magCheck(weapon, distance) {
       default:
           return false;
   }
-}
+  }
 
-// calculates and returns unit AS, defaults to phys AS calculation
-function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
+  // calculates and returns unit AS, defaults to phys AS calculation
+  function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
   let ATKSPD = 0;
   if (isMag) {
     // mag wep calculation
@@ -125,20 +136,20 @@ function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
   }
 
   return ATKSPD;
-}
+  }
 
-// determines if attacker can follow up based on AS comparison
-// certain skills may override in the future
-function canFollowUp(attacker, defender) {
+  // determines if attacker can follow up based on AS comparison
+  // certain skills may override in the future
+  function canFollowUp(attacker, defender) {
   // Thracia double formula: Attacker AS > Defender AS + 4
   let oppSpd = (defender.statAS + 4);
   return (attacker.statAS > oppSpd);
-}
+  }
 
-// function duel: from Max HP until one unit drops to 0
-function duel() {
+  // function duel: from Max HP until one unit drops to 0
+  function duel() {
 
-    let attacker = units[getRandomUnit()];
+    let attacker = { ...units[getRandomUnit()] };
 
     let defenderID; // pprevents the same unit from being assigned twice
 
@@ -146,7 +157,7 @@ function duel() {
         defenderID = getRandomUnit();
     } while (defenderID === attacker.id);
 
-  let defender = units[getRandomUnit()];
+  let defender = { ...units[getRandomUnit()] };
   let debuginfo = true;
 
   attacker.class = getRandomClass();
@@ -164,37 +175,39 @@ function duel() {
     // magic formulas
     attacker.statATK = (attacker.statMAG + attacker.class.statMAG + attacker.weapon.might);
     attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, true);
-
+    attacker.usesMag = true;
   }
-  
-  else {
-    // physical formulas
-      attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
-      attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, false);
 
+  else {
+  // physical formulas
+    attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
+    attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, false);
+    attacker.usesMag = false;
   }
 
   if ((combatRange === 2 && defender.weapon.range === 5) || defender.weapon.range === 4) {
     defender.statATK = (defender.statMAG + defender.class.statMAG + defender.weapon.might);
     defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, true);
-
+    defender.usesMag = true;
   }
-  
+
   else {
-      attacker.statATK = (attacker.statSTR + attacker.class.statSTR + attacker.weapon.might);
-      attacker.statAS = calcAS(attacker.statSPD, attacker.weapon.weight, attacker.statBLD, false);
-
+    defender.statATK = (defender.statSTR + defender.class.statSTR + defender.weapon.might);
+    defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, false);
+    defender.usesMag = false;
   }
 
-  hitType = magCheck(defender.weapon);
-  defender.statAS = calcAS(defender.statSPD, defender.weapon.weight, defender.statBLD, hitType);
+  attacker.statHit = calcHit(attacker.weapon.statHit, attacker.statSKL, attacker.statLCK);
+  attacker.statAvo = calcAvo(attacker.statAS, attacker.statLCK);
+  defender.statHit = calcHit(defender.weapon.statHit, defender.statSKL, defender.statLCK);
+  defender.statAvo = calcAvo(defender.statAS, defender.statLCK);
 
   let roundNum = 1;
 
   if (debuginfo) {
     debugUnit(attacker, "ATTACKER");
     debugUnit(defender, "DEFENDER");
-}
+  }
 
   while (bothAlive(attacker, defender) === true) {
     log("Current Round: ", roundNum);
@@ -235,9 +248,9 @@ function duel() {
   }
 
   return attacker.statHP > 0 ? attacker : defender;
-}
+  }
 
-function simulateDuels(unit1, unit2, iterations = 1000) {
+  function simulateDuels(unit1, unit2, iterations = 1000) {
     const debugCount = {
         [unit1.name]: 0,
         [unit2.name]: 0
@@ -250,7 +263,7 @@ function simulateDuels(unit1, unit2, iterations = 1000) {
 
     console.log(debugCount);
     return debugCount;
-}
-let First = { name: First };
-let Second = { name: Second };
-simulateDuels(First, Second, 1000);
+  }
+  let FirstUnit = { name: First };
+  let SecondUnit = { name: Second };
+  simulateDuels(FirstUnit, SecondUnit, 1000);
