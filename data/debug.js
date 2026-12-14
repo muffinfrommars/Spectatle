@@ -7,47 +7,47 @@ export function log(...args) {
 }
 
 export function debugUnit(unit, label) {
-    log(`========== ATTACKER ==========`);
-    log(`Name: ${attacker.name}`);
+    log(`========== UNIT ==========`);
+    log(`Name: ${unit.name}`);
 
     // Unit Stats
     log(`--- Unit Stats ---`);
-    log(`HP: ${attacker.statHP}/${attacker.statMAXHP}`);
-    log(`STR: ${attacker.statSTR} | MAG: ${attacker.statMAG}`);
-    log(`SKL: ${attacker.statSKL} | SPD: ${attacker.statSPD}`);
-    log(`DEF: ${attacker.statDEF} | BLD: ${attacker.statBLD}`);
-    log(`LCK: ${attacker.statLCK} | FCC: ${attacker.statFCC}`);
-    log(`Leadership: ${attacker.statLEAD}`);
+    log(`HP: ${unit.statHP}/${unit.statMAXHP}`);
+    log(`STR: ${unit.statSTR} | MAG: ${unit.statMAG}`);
+    log(`SKL: ${unit.statSKL} | SPD: ${unit.statSPD}`);
+    log(`DEF: ${unit.statDEF} | BLD: ${unit.statBLD}`);
+    log(`LCK: ${unit.statLCK} | FCC: ${unit.statFCC}`);
+    log(`Leadership: ${unit.statLEAD}`);
 
     // Class
     log(`--- Class ---`);
-    log(`Name: ${attacker.class.name}`);
-    log(`Base HP: ${attacker.class.statBaseHP}`);
-    log(`STR: ${attacker.class.statSTR} | MAG: ${attacker.class.statMAG}`);
-    log(`SKL: ${attacker.class.statSKL} | SPD: ${attacker.class.statSPD}`);
-    log(`DEF: ${attacker.class.statDEF} | BLD: ${attacker.class.statBLD}`);
-    log(`Relative Power: ${attacker.class.relativePower}`);
-    log(`Skills: ${attacker.class.skills.join(", ")}`);
+    log(`Name: ${unit.class.name}`);
+    log(`Base HP: ${unit.class.statBaseHP}`);
+    log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);
+    log(`SKL: ${unit.class.statSKL} | SPD: ${unit.class.statSPD}`);
+    log(`DEF: ${unit.class.statDEF} | BLD: ${unit.class.statBLD}`);
+    log(`Relative Power: ${unit.class.relativePower}`);
+    log(`Skills: ${unit.class.skills.join(", ")}`);
 
     // Weapon
     log(`--- Weapon ---`);
-    log(`Name: ${attacker.weapon.name}`);
-    log(`Type: ${attacker.weapon.type} | Rank: ${attacker.weapon.rank}`);
-    log(`Might: ${attacker.weapon.might} | Weight: ${attacker.weapon.weight}`);
-    log(`Hit: ${attacker.weapon.hit} | Crit: ${attacker.weapon.crit}`);
-    log(`Range: ${attacker.weapon.range} | Durability: ${attacker.weapon.health}`);
-    log(`Brave: ${attacker.weapon.brave}`);
-    log(`Skills: ${attacker.weapon.skills.join(", ")}`);
-    log(`Effectiveness: ${attacker.weapon.eff.join(", ")}`);
+    log(`Name: ${unit.weapon.name}`);
+    log(`Type: ${unit.weapon.type} | Rank: ${unit.weapon.rank}`);
+    log(`Might: ${unit.weapon.might} | Weight: ${unit.weapon.weight}`);
+    log(`Hit: ${unit.weapon.hit} | Crit: ${unit.weapon.crit}`);
+    log(`Range: ${unit.weapon.range} | Durability: ${unit.weapon.health}`);
+    log(`Brave: ${unit.weapon.brave}`);
+    log(`Skills: ${unit.weapon.skills.join(", ")}`);
+    log(`Effectiveness: ${unit.weapon.eff.join(", ")}`);
 
     // Weapon Ranks
     log(`--- Weapon Ranks ---`);
-    log(`Ranks: ${JSON.stringify(attacker.ranks)}`);
+    log(`Ranks: ${JSON.stringify(unit.ranks)}`);
 
     // Combat Stats
     log(`--- Combat Stats ---`);
-    log(`ATK: ${attacker.statATK} | AS: ${attacker.statAS}`);
-    log(`Hit: ${attacker.statHit} | Crit: ${attacker.statCrit}`);
+    log(`ATK: ${unit.statATK} | AS: ${unit.statAS}`);
+    log(`Hit: ${unit.statHit} | Crit: ${unit.statCrit}`);
 
     log(`==============================`);
 }
