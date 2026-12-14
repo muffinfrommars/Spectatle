@@ -41,8 +41,8 @@ function calcCrit(unit) {
 
 // (Lck / 2) + WepCrit 
 // TODO: Support
-function calcCritAvo(unitLck) {
-  return (Math.floor(unitLck / 2) /*+ Support*/);
+function calcCritAvo(unit) {
+  return (Math.floor(unit.statLCK / 2) /*+ Support*/);
 }
 
 // take attacker ATK/MAG - defender DEF/MAG
@@ -89,8 +89,9 @@ function detectRange(attackerrange, defenderrange) {
 // will use different formulas depending on if targeting DEF or RES
 function singleRound(attacker, defender) {
   let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
+  let hitChance = (attacker.statHit - defender.statAvo);
 
-  if (hitRoll(attacker, defender)) {
+  if (hitRoll(hitChance)) {
     if (isCrit) {
       log("Critical Hit!");
     }
@@ -141,20 +142,20 @@ function canFollowUp(attacker, defender) {
 }
 
 // function duel: from Max HP until one unit drops to 0
-function duel(unit1, unit2) {
+function duel(a, b) {
 
   let debuginfo = true;
-  attacker = unit1;
-  defender = unit2;
+  let attacker = a;
+  let defender = b;
 
 
   attacker = { ...units[getRandomUnit()] };
 
-  defenderID; // prevents the same unit from being assigned twice
+  let defenderID; // prevents the same unit from being assigned twice
   do {
     defenderID = getRandomUnit();
   } while (defenderID === attacker.id);
-  let defender = { ...units[defenderID] };
+  defender = { ...units[defenderID] };
 
   attacker.class = getRandomClass();
   attacker.weapon = getRandomWeapon();
@@ -162,23 +163,25 @@ function duel(unit1, unit2) {
   attacker.statHP = (attacker.statBaseHP + attacker.class.statBaseHP);
   attacker.statMAXHP = attacker.statHP
   attacker.statDEF = attacker.statDEF + attacker.class.statDEF;  
+  attacker.statMAG = attacker.statMAG + attacker.class.statMAG;  
   attacker.statSPD = attacker.statSPD + attacker.class.statSPD;  
   attacker.statSKL = attacker.statSKL + attacker.class.statSKL;  
   attacker.statBLD = attacker.statBLD + attacker.class.statBLD;
-  attacker.statCrit = calcCrit(attacker.statSKL, attacker.weapon.crit);
-  attacker.statCritAvo = calcCritAvo(attacker.statLCK);
+  attacker.statCrit = calcCrit(attacker);
+  attacker.statCritAvo = calcCritAvo(attacker);
   
   defender.class = getRandomClass();
   defender.weapon = getRandomWeapon();
 
   defender.statHP = (defender.statBaseHP + defender.class.statBaseHP);
   defender.statMAXHP = defender.statHP
-  defender.statDEF += defender.class.statDEF;  
-  defender.statSPD += defender.class.statSPD;  
-  defender.statSKL += defender.class.statSKL;  
-  defender.statBLD += defender.class.statBLD;  
-  defender.statCrit = calcCrit(defender.statSKL, defender.weapon.crit);
-  defender.statCritAvo = calcCritAvo(defender.statLCK);
+  defender.statDEF = defender.statDEF + defender.class.statDEF;
+  defender.statMAG = defender.statMAG + defender.class.statMAG;  
+  defender.statSPD = defender.statSPD + defender.class.statSPD;  
+  defender.statSKL = defender.statSKL + defender.class.statSKL;  
+  defender.statBLD = defender.statBLD + defender.class.statBLD;
+  defender.statCrit = calcCrit(defender);
+  defender.statCritAvo = calcCritAvo(defender);
 
   // if range = 2 and weapons are dynamic, use mag formula
   // or, if magic
