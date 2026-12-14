@@ -5,24 +5,6 @@ import { setVerbose, log, debugUnit } from './data/debug.js';
 
 setVerbose(true);
 
-// randomly pick a unit from unit table
-function getRandomUnit() {
-  const randomIndex = Math.floor(Math.random() * units.length);
-  return units[randomIndex].id;
-}
-
-// randomly assign a weapon to unit
-function getRandomWeapon() {
-  const randomIndex = Math.floor(Math.random() * weapons.length);
-  return weapons[randomIndex];
-}
-
-// randomly assign a class to unit
-function getRandomClass() {
-  const randomIndex = Math.floor(Math.random() * classes.length);
-  return classes[randomIndex];
-}
-
 // WepHit + (Skill × 2) + Lck
 // TODO: Charm, Leaderhsip, Support, WeaponTriangle
 function calcHit(unit) {
@@ -141,7 +123,7 @@ function canFollowUp(attacker, defender) {
 // function duel: from Max HP until one unit drops to 0
 function duel(a, b) {
 
-  let debuginfo = true;
+  let debuginfo = false;
   let attacker = a;
   let defender = b;
 
@@ -152,7 +134,7 @@ function duel(a, b) {
     debugUnit(defender, "DEFENDER");
   }
 
-  while (bothAlive(attacker, defender) === true) {
+  while (bothAlive((attacker, defender) === true) && roundNum < 100) {
     log("Current Round: ", roundNum);
     log(attacker.name, " initiates");
 
@@ -296,4 +278,4 @@ let SecondUnit = {
     weapon: "Meisterschwert"
 };
 
-simulateDuels(FirstUnit, SecondUnit, 1000);
+simulateDuels(FirstUnit, SecondUnit, 1);
