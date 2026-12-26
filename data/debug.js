@@ -1,25 +1,15 @@
 const options = {
-    finalStats: true,
-    baseStats: true,
-    classStats: true,
-    weapon: true,
-    ranks: true,
-    combat: true,
-    verbose: true
+  finalStats: true,
+  baseStats: true,
+  classStats: true,
+  weapon: true,
+  ranks: true,
+  combat: true,
+  verbose: true
 };
 
-export function setDebugOption(name, value) {
-    options[name] = value;
-}
-
-export function log(...args) {
-    if (options.verbose) {
-        console.log(...args);
-    }
-}
-
 const STAT_LABELS = {
-  statSTR: "STR",
+statSTR: "STR",
   statMAG: "MAG",
   statSKL: "SKL",
   statSPD: "SPD",
@@ -29,6 +19,16 @@ const STAT_LABELS = {
 };
 
 const hiddenSkills = ["Mount", "MountMove"];
+
+export function setDebugOption(name, value) {
+  options[name] = value;
+}
+
+export function log(...args) {
+  if (options.verbose) {
+    console.log(...args);
+  }
+}
 
 function bonusNote(unit, stat) {
   const bonuses = unit?.weapon?.bonus;
@@ -47,7 +47,7 @@ function bonusNote(unit, stat) {
     const amount = bonuses[key];
     if (amount) {
       // Fallback to uppercase if key isn't in the map
-      const label = STAT_LABELS[key] || key.toUpperCase(); 
+      const label = STAT_LABELS[key] || key.toUpperCase();
       notes.push(`+${amount} ${label}`);
     }
   }
@@ -57,33 +57,34 @@ function bonusNote(unit, stat) {
 }
 
 export function debugUnit(unit, label) {
-log(`========== ${label ?? "UNIT"} ==========`);
-log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);
+  log(`========== ${label ?? "UNIT"} ==========`);
+  log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);
 
-    // Final Product Unit Stats
-    if (options.finalStats) {
+  // Final Product Unit Stats
+  if (options.finalStats) {
     log(`--- Final Stats ---`);
     log(`HP: ${unit.statHP}/${unit.statMAXHP}`);
     log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}`);
     log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}`);
     log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}`);
     log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")} | Leadership: ${unit.statLEAD}`);
-   
+
     const skillLabels = [];
     for (const skill of unit.skills) {
-        const sources = [];
-        if (hiddenSkills.includes(skill)) continue
-        if (unit.template.skills.includes(skill)) sources.push("unit");
-        if (unit.class.skills.includes(skill)) sources.push("class");
-        if (unit.weapon.skills.includes(skill)) sources.push("weapon");
-        skillLabels.push(`${skill} (${sources.join(", ")})`);
-    }
-    if (skillLabels > 0){log(`Skills: ${skillLabels.join(", ")}`);}
-    else {log(`Skills: None`);}
+      const sources = [];
+      if (hiddenSkills.includes(skill)) continue
+      if (unit.template.skills.includes(skill)) sources.push("unit");
+      if (unit.class.skills.includes(skill)) sources.push("class");
+      if (unit.weapon.skills.includes(skill)) sources.push("weapon");
+      skillLabels.push(`${skill} (${sources.join(", ")})`);
     }
 
-    // Base Unit Stats
-    if (options.baseStats) {
+    if (skillLabels?.length) { log(`Skills: ${skillLabels.join(", ")}`);}
+    else { log(`Skills: None`);}
+  }
+
+  // Base Unit Stats
+  if (options.baseStats) {
     log(`--- Base Stats ---`);
     log(`ID: ${unit.id} | NAME: ${unit.name}`);
     log(`HP: ${unit.template.statBaseHP}`);
@@ -93,48 +94,59 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     log(`LCK: ${unit.template.statLCK} | FCC: ${unit.template.statFCC}`);
     log(`Leadership: ${unit.template.statLEAD}`);
     log(`Skills: ${unit.template.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);
-    }
+  }
 
-    // Class
-    if (options.classStats) {
+  // Class
+  if (options.classStats) {
     log(`--- Class ---`);
     log(`Class: ${unit.class.name} | ID: ${unit.class.id}`);
     log(`Class HP: ${unit.class.statBaseHP}`);
-    log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);    
+    log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);
     log(`SKL: ${unit.class.statSKL} | SPD: ${unit.class.statSPD}`);
     log(`DEF: ${unit.class.statDEF} | BLD: ${unit.class.statBLD}`);
-    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);    
+    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);
     //log(`Relative Power: ${unit.class.relativePower}`);
-    }
+  }
 
-    // Weapon
-    if (options.weapon) {
+  // Weapon
+  if (options.weapon) {
     log(`--- Weapon ---`);
     log(`Name: ${unit.weapon.name}`);
     log(`Type: ${unit.weapon.type} | Rank: ${unit.weapon.rank}`);
     log(`Might: ${unit.weapon.might} | Weight: ${unit.weapon.weight}`);
     log(`Hit: ${unit.weapon.hit} | Crit: ${unit.weapon.crit}`);
     log(`Range: ${unit.weapon.range} | Durability: ${unit.weapon.health}`);
-    log(`Brave: ${unit.weapon.brave}`);
+    //log(`Brave: ${unit.weapon.brave}`);
 
-    if (unit.weapon.bonus) {log(`Bonuses: ${bonusNote(unit, "all")}`);} 
-    if (unit.weapon.skills > 0) {log(`Skills: ${unit.weapon.skills.join(", ")}`);}
-    if (unit.weapon.eff > 0) {log(`Effectiveness: ${unit.weapon.eff.join(", ")}`);}
+    const { bonus, skills, eff } = unit.weapon;
+
+    if (bonus && Object.keys(bonus).length > 0) {
+      log(`Bonuses: ${bonusNote(unit, "all")}`);
     }
 
-    // Weapon Ranks
-    if (options.ranks) {
+    if (skills?.length) {
+      log(`Skills: ${skills.join(", ")}`);
+    }
+
+    if (eff?.length) {
+      log(`Effectiveness: ${eff.join(", ")}`);
+    }
+
+  }
+
+  // Weapon Ranks
+  if (options.ranks) {
     log(`--- Weapon Ranks ---`);
     const rankText = Object.entries(unit.ranks)
-    .map(([type, rank]) => `${type}: ${rank}`)
-    .join(", ");
+      .map(([type, rank]) => `${type}: ${rank}`)
+      .join(", ");
     log(`Ranks: ${rankText}`);
-    }
+  }
 
-    // Combat Stats
-    if (options.combat) {
+  // Combat Stats
+  if (options.combat) {
     log(`--- Combat Stats ---`);
     log(`ATK: ${unit.statATK} | Hit: ${unit.statHit} | Avo: ${unit.statAvo}`);
     log(`AS: ${unit.statAS} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
-    }
+  }
 }

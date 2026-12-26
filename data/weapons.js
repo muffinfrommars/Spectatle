@@ -1,7 +1,6 @@
 // range: 1 = melee, 2 = ranged, 3 = 1-2 physical,
 // 4 = 1-2 magic, 5 = 1-2 dynamic (physical at 1, magic at 2). 0 is unused.
 export const weapons = [
-    // Swords
     { id: 0, type: "Sword", name: "Short Sword", rank: "E", health: 40, range: 1, weight: 8, might: 6, hit: 75, crit: 0, brave: false, skills: [], eff: [] },
     { id: 1, type: "Sword", name: "Iron Sword", rank: "E", health: 40, range: 1, weight: 6, might: 6, hit: 70, crit: 0, brave: false, skills: [], eff: [] },
     { id: 2, type: "Sword", name: "Poison Sword", rank: "E", health: 40, range: 1, weight: 6, might: 3, hit: 60, crit: 0, brave: false, skills: ["Poison"], eff: [] },
@@ -30,13 +29,12 @@ export const weapons = [
     { id: 25, type: "Sword", name: "Beowulf's Blade", rank: "*", health: 60, range: 1, weight: 13, might: 16, hit: 70, crit: 30, brave: false, skills: ["Vantage", "Wrath"], exclusive: ["Diarmuid", "Fergus"], eff: [] },
     { id: 26, type: "Sword", name: "Blessed Sword", rank: "*", health: 60, range: 1, weight: 11, might: 17, hit: 65, crit: 20, brave: true, skills: ["Miracle"], bonus: { statMAG: 10 }, exclusive: ["Olwen", "Reinhardt"], eff: ["Horseback"] },
     { id: 27, type: "Sword", name: "Bragi Sword", rank: "*", health: 60, range: 1, weight: 12, might: 15, hit: 70, crit: 0, brave: false, skills: ["Miracle", "NegateLoptyr"], exclusive: ["Leif", "Nanna", "Diarmuid", "Fergus"], eff: ["Armored"] },
-    { id: 28, type: "Sword", name: "Loptyr Sword", rank: "*", health: 60, range: 1, weight: 20, might: 15, hit: 70, crit: 0, brave: false, skills: ["HalveAttack"], exclusive: ["Raydrik", "Mus"], bonus: { statMAG: 20 }, eff: [] },
-    { id: 29, type: "Sword", name: "Broken Sword", rank: "E", health: null, range: 1, weight: 20, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] },
-    { id: 30, type: "Sword", name: "Shortsword", rank: "E", health: 40, range: 1, weight: 8, might: 6, hit: 75, crit: 0, brave: false, skills: [], eff: [] },
-    { id: 31, type: "Sword", name: "Greatsword", rank: "B", health: 20, range: 1, weight: 16, might: 15, hit: 55, crit: 0, brave: false, skills: [], eff: [] },
-    { id: 32, type: "Sword", name: "Longsword", rank: "D", health: 30, range: 1, weight: 12, might: 10, hit: 65, crit: 0, brave: false, skills: [], eff: [] },
+    { id: 28, type: "Sword", name: "Loptyrian Fang", rank: "*", health: 60, range: 1, weight: 20, might: 15, hit: 70, crit: 0, brave: false, skills: ["HalveAttack"], exclusive: ["Raydrik", "Mus"], bonus: { statMAG: 20 }, eff: [] },
+    { id: 29, type: "Sword", name: "Shortsword", rank: "E", health: 40, range: 1, weight: 8, might: 6, hit: 75, crit: 0, brave: false, skills: [], eff: [] },
+    { id: 30, type: "Sword", name: "Greatsword", rank: "B", health: 20, range: 1, weight: 16, might: 15, hit: 55, crit: 0, brave: false, skills: [], eff: [] },
+    { id: 31, type: "Sword", name: "Longsword", rank: "D", health: 30, range: 1, weight: 12, might: 10, hit: 65, crit: 0, brave: false, skills: [], eff: [] },
+    { id: 32, type: "Sword", name: "Broken Sword", rank: "E", health: null, range: 1, weight: 20, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] },
 
-    // Axes
     { id: 33, type: "Axe", name: "Iron Axe", rank: "E", health: 30, range: 1, weight: 10, might: 9, hit: 65, crit: 0, brave: false, skills: [], eff: [] },
     { id: 34, type: "Axe", name: "Venin Axe", rank: "E", health: 30, range: 1, weight: 10, might: 6, hit: 65, crit: 0, brave: false, skills: ["Poison"], eff: [] },
     { id: 35, type: "Axe", name: "Steel Axe", rank: "D", health: 25, range: 1, weight: 15, might: 13, hit: 55, crit: 0, brave: false, skills: [], eff: [] },
@@ -52,7 +50,6 @@ export const weapons = [
     { id: 45, type: "Axe", name: "Master Axe", rank: "B", health: 20, range: 3, weight: 16, might: 15, hit: 55, crit: 0, brave: true, skills: ["Brave"], eff: [] },
     { id: 46, type: "Axe", name: "Broken Axe", rank: "E", health: null, range: 1, weight: 20, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] },
 
-    // Lances
     { id: 47, type: "Lance", name: "Iron Lance", rank: "E", health: 40, range: 1, weight: 9, might: 7, hit: 70, crit: 0, brave: false, skills: [], eff: [] },
     { id: 48, type: "Lance", name: "Steel Lance", rank: "D", health: 30, range: 1, weight: 15, might: 10, hit: 65, crit: 0, brave: false, skills: [], eff: [] },
     { id: 49, type: "Lance", name: "Silver Lance", rank: "B", health: 20, range: 1, weight: 10, might: 15, hit: 75, crit: 0, brave: false, skills: [], eff: [] },
@@ -72,7 +69,6 @@ export const weapons = [
     { id: 63, type: "Lance", name: "Gungnir", rank: "*", health: 90, range: 1, weight: 1, might: 20, hit: 100, crit: 70, brave: true, skills: ["Vantage", "Nihil", "Wrath", "Paragon", "Brave"], bonus: { statDEF: 10 }, eff: [] },
     { id: 64, type: "Lance", name: "Broken Lance", rank: "E", health: null, range: 1, weight: 15, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] },
 
-    // Bows
     { id: 65, type: "Bow", name: "Iron Bow", rank: "E", health: 40, range: 2, weight: 6, might: 7, hit: 65, crit: 0, brave: false, skills: [], eff: ["Flying"] },
     { id: 66, type: "Bow", name: "Steel Bow", rank: "D", health: 30, range: 2, weight: 12, might: 10, hit: 60, crit: 0, brave: false, skills: [], eff: ["Flying"] },
     { id: 67, type: "Bow", name: "Silver Bow", rank: "B", health: 20, range: 2, weight: 9, might: 15, hit: 70, crit: 0, brave: false, skills: [], eff: ["Flying"] },
@@ -89,40 +85,34 @@ export const weapons = [
     { id: 78, type: "Bow", name: "Venin Ballista", rank: "*", health: 10, range: 2, weight: 20, might: 10, hit: 55, crit: 0, brave: false, skills: ["Poison"], eff: ["Flying"], rangeMin: 3, rangeMax: 10 },
     { id: 79, type: "Bow", name: "Broken Bow", rank: "E", health: null, range: 2, weight: 12, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: ["Flying"] },
 
-    // Fire tomes
     { id: 80, type: "Fire", name: "Fire", rank: "E", health: 20, range: 4, weight: 4, might: 5, hit: 70, crit: 0, brave: false, skills: [], eff: [] },
     { id: 81, type: "Fire", name: "Elfire", rank: "C", health: 20, range: 4, weight: 7, might: 11, hit: 60, crit: 0, brave: false, skills: [], eff: [] },
     { id: 82, type: "Fire", name: "Bolganone", rank: "A", health: 10, range: 4, weight: 18, might: 20, hit: 90, crit: 0, brave: false, skills: [], eff: [] },
     { id: 83, type: "Fire", name: "Valflame", rank: "A", health: 50, range: 4, weight: 15, might: 20, hit: 90, crit: 20, brave: false, skills: [], eff: [] },
     { id: 84, type: "Fire", name: "Meteor", rank: "A", health: 5, range: 2, weight: 20, might: 9, hit: 70, crit: 0, brave: false, skills: [], eff: [], rangeMin: 3, rangeMax: 10 },
 
-    // Thunder tomes
     { id: 85, type: "Thunder", name: "Thunder", rank: "E", health: 30, range: 4, weight: 5, might: 7, hit: 60, crit: 5, brave: false, skills: [], eff: [] },
     { id: 86, type: "Thunder", name: "Dire Thunder", rank: "*", health: 60, range: 4, weight: 12, might: 15, hit: 70, crit: 10, brave: true, skills: ["Brave"], eff: [] },
     { id: 87, type: "Thunder", name: "Thoron", rank: "A", health: 10, range: 4, weight: 9, might: 18, hit: 70, crit: 20, brave: false, skills: [], eff: [] },
     { id: 88, type: "Thunder", name: "Mjolnir", rank: "A", health: 50, range: 4, weight: 15, might: 20, hit: 90, crit: 30, brave: false, skills: [], eff: [] },
     { id: 89, type: "Thunder", name: "Bolting", rank: "A", health: 5, range: 2, weight: 20, might: 10, hit: 70, crit: 20, brave: false, skills: [], eff: [], rangeMin: 3, rangeMax: 10 },
 
-    // Wind tomes
     { id: 90, type: "Wind", name: "Wind", rank: "D", health: 20, range: 4, weight: 1, might: 6, hit: 90, crit: 10, brave: false, skills: [], eff: ["Flying"] },
     { id: 91, type: "Wind", name: "Grafcalibur", rank: "*", health: 40, range: 4, weight: 3, might: 13, hit: 100, crit: 40, brave: false, skills: [], eff: ["Flying"] },
     { id: 92, type: "Wind", name: "Tornado", rank: "A", health: 10, range: 4, weight: 10, might: 18, hit: 80, crit: 0, brave: false, skills: [], eff: ["Flying"] },
     { id: 93, type: "Wind", name: "Forseti", rank: "*", health: 50, range: 4, weight: 6, might: 20, hit: 90, crit: 30, brave: false, skills: [], bonus: { statSKL: 20, statSPD: 20 }, eff: ["Flying"] },
     { id: 94, type: "Wind", name: "Blizzard", rank: "A", health: 5, range: 2, weight: 20, might: 9, hit: 70, crit: 0, brave: false, skills: ["Sleep"], eff: [], rangeMin: 3, rangeMax: 10 },
 
-    // Light tomes
     { id: 95, type: "Light", name: "Light", rank: "E", health: 20, range: 4, weight: 6, might: 9, hit: 75, crit: 20, brave: false, skills: [], eff: [] },
     { id: 96, type: "Light", name: "Nosferatu", rank: "B", health: 60, range: 4, weight: 12, might: 12, hit: 65, crit: 0, brave: false, skills: ["Lifesteal"], eff: [] },
     { id: 97, type: "Light", name: "Aura", rank: "A", health: 80, range: 4, weight: 12, might: 20, hit: 100, crit: 0, brave: false, skills: [], eff: [] },
 
-    // Dark tomes
     { id: 98, type: "Dark", name: "Jormungand", rank: "C", health: 20, range: 4, weight: 12, might: 14, hit: 70, crit: 10, brave: false, skills: ["Poison"], eff: [] },
     { id: 99, type: "Dark", name: "Fenrir", rank: "A", health: 5, range: 2, weight: 20, might: 18, hit: 80, crit: 0, brave: false, skills: [], eff: [], rangeMin: 3, rangeMax: 10 },
     { id: 100, type: "Dark", name: "Hel", rank: "*", health: 3, range: 4, weight: 20, might: -1, hit: 60, crit: 0, brave: false, skills: ["Hel"], eff: [] },
-    { id: 101, type: "Dark", name: "Loptous", rank: "E", health: 3, range: 4, weight: 15, might: 0, hit: 60, crit: 0, brave: false, skills: ["HalveAttack"], eff: [] },
+    { id: 101, type: "Dark", name: "Loptous", rank: "E", health: 3, range: 4, weight: 15, might: 0, hit: 60, crit: 0, brave: false, skills: [], eff: [] },
     { id: 102, type: "Dark", name: "Venin", rank: "A", health: 3, range: 2, weight: 20, might: 8, hit: 70, crit: 0, brave: false, skills: ["Poison"], eff: [], rangeMin: 3, rangeMax: 10 },
     { id: 103, type: "Dark", name: "Petrify", rank: "A", health: 5, range: 2, weight: 20, might: 1, hit: 100, crit: 0, brave: false, skills: ["Petrify"], eff: [], rangeMin: 3, rangeMax: 10 },
 
-    // Items
     { id: 104, type: "Item", name: "Broken Tome", rank: "*", health: null, range: 1, weight: 0, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] }
 ];

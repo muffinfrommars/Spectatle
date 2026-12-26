@@ -5,15 +5,24 @@ import { setDebugOption, log, debugUnit } from './data/debug.js';
 
 setDebugOption("finalStats", true);
 setDebugOption("baseStats", false);
-setDebugOption("classStats", false);
-setDebugOption("weapon", true);
+setDebugOption("classStats", true);
+setDebugOption("weapon", false);
 setDebugOption("combat", true);
 setDebugOption("ranks", false);
 setDebugOption("verbose", true);
 
 const STAT_CAP = 20;
 const HP_CAP = 80;
-const cappedStats = ["statSTR", "statMAG", "statSKL", "statSPD", "statDEF", "statBLD", "statLCK"];
+const cappedStats = [
+  "statSTR",
+  "statMAG",
+  "statSKL",
+  "statSKL",
+  "statSPD",
+  "statDEF",
+  "statBLD",
+  "statLCK"
+];
 
 // WepHit + (Skill × 2) + Lck
 // TODO: Charm, Leaderhsip, Support, WeaponTriangle
@@ -25,6 +34,18 @@ function calcHit(unit) {
 // TODO: Support + Leadership + Charm + Terrain Bonus
 function calcAvo(unit) {
   return ((unit.statAS * 2) + unit.statLCK);
+}
+
+// Calculates net crit, applying the 25% initial cap or follow-up multiplier (FCM)
+function calcFinalCrit(attacker, defender, isFollowUp) {
+  const netCrit = Math.max(0, attacker.statCrit - defender.statCritAvo);
+
+  if (!isFollowUp) {
+    return Math.min(25, netCrit);
+  }
+
+  const fcm = attacker.fcm ?? 1;
+  return Math.min(100, netCrit * fcm);
 }
 
 // Skl + WepCrit
@@ -80,36 +101,36 @@ function detectRange(attackerrange, defenderrange) {
 }
 
 // one instance of attacker striking defender, including crits and misses
-// will use different formulas depending on if targeting DEF or RES
-function singleRound(attacker, defender) {
-  let isCrit = hitRoll100((attacker.statCrit - defender.statCritAvo));
-  let hitChance = Math.max(0,(attacker.statHit - defender.statAvo));
+function singleRound(attacker, defender, isFollowUp) {
+  let hitChance = Math.max(0, attacker.statHit - defender.statAvo);
 
   if (hitRoll(hitChance)) {
+    let finalCrit = calcFinalCrit(attacker, defender, isFollowUp);
+    let isCrit = hitRoll100(finalCrit);
+
     if (isCrit) {
       log("Critical Hit!");
     }
 
-    let currenthitDamage = (hitDamage(attacker, defender, isCrit));
+    let currenthitDamage = hitDamage(attacker, defender, isCrit);
     defender.statHP -= currenthitDamage;
     log(attacker.name, " attacks for ", currenthitDamage);
-  }
-
-  else {
+  } else {
     log(attacker.name, " misses!");
   }
 }
 
-// rolls for hit, generates a roll 1-99 inclusive
+// rolls for hit (0-99 inclusive), with Thracia's 1% - 99% hit clamp
 function hitRoll(chanceStat) {
-  let RNG = (Math.floor(Math.random() * 99 + 1));
-  return (RNG < chanceStat);
+  const clampedHit = Math.min(99, Math.max(1, chanceStat));
+  const RNG = Math.floor(Math.random() * 100);
+  return RNG < clampedHit;
 }
 
-// roll check for values other than hit, such as crit. 0-100 inclusive
+// roll check for crit (0-99 inclusive)
 function hitRoll100(chanceStat) {
-  let RNG = (Math.floor(Math.random() * 101));
-  return (RNG < chanceStat);
+  const RNG = Math.floor(Math.random() * 100);
+  return RNG < chanceStat;
 }
 
 // calculates and returns unit AS, defaults to phys AS calculation
@@ -118,8 +139,8 @@ function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
     // mag wep calculation
     return Math.max(0, (unitSPD - weaponweight));
   }
-    // phys wep calculation
-    return Math.max(0, unitSPD - Math.max(0, weaponweight - unitBLD));
+  // phys wep calculation
+  return Math.max(0, unitSPD - Math.max(0, weaponweight - unitBLD));
 }
 
 // determines if attacker can follow up based on AS comparison
@@ -127,7 +148,7 @@ function calcAS(unitSPD, weaponweight, unitBLD, isMag) {
 function canFollowUp(attacker, defender) {
   // Thracia double formula: Attacker AS > Defender AS + 4
   let oppSpd = (defender.statAS + 4);
-  return (attacker.statAS > oppSpd);
+  return (attacker.statAS >= oppSpd);
 }
 
 // function duel: from Max HP until one unit drops to 0
@@ -136,7 +157,6 @@ function duel(a, b) {
   let debuginfo = true;
   let attacker = a;
   let defender = b;
-
   let roundNum = 1;
 
   if (debuginfo) {
@@ -144,23 +164,23 @@ function duel(a, b) {
     debugUnit(defender, "DEFENDER");
   }
 
-  while (bothAlive(attacker, defender) === true && roundNum < 100) {    
+  while (bothAlive(attacker, defender) === true && roundNum < 100) {
     log("Current Round: ", roundNum);
     log(attacker.name, " initiates");
 
     // Attacker first
-    singleRound(attacker, defender);
+    singleRound(attacker, defender, false);
 
     // Defender Second
     // Check if Defender is alive first
     if (bothAlive(attacker, defender)) {
-      singleRound(defender, attacker);
+      singleRound(defender, attacker, false);
 
       // Attacker Follow-up, if applicable
       if (bothAlive(attacker, defender)) {
         if (canFollowUp(attacker, defender)) {
           log(attacker.name, " follows up");
-          singleRound(attacker, defender);
+          singleRound(attacker, defender, true);
         }
       }
 
@@ -168,7 +188,7 @@ function duel(a, b) {
       if (bothAlive(attacker, defender)) {
         if (canFollowUp(defender, attacker)) {
           log(defender.name, " follows up");
-          singleRound(defender, attacker);
+          singleRound(defender, attacker, true);
         }
       }
     }
@@ -187,128 +207,128 @@ function duel(a, b) {
 
 function pickFrom(list, name) {
 
-    // No name specified: select randomly
-    if (name === undefined) {
-        const randomIndex = Math.floor(Math.random() * list.length);
-        return list[randomIndex];
-    }
+  // No name specified: select randomly
+  if (name === undefined || name === "none" || name === null) {
+    const randomIndex = Math.floor(Math.random() * list.length);
+    return list[randomIndex];
+  }
 
-    // Name specified: find matching entry
-    const result = list.find(item =>
-        item.name.trim().toLowerCase() === name.trim().toLowerCase()
-    );
+  // Name specified: find matching entry
+  const result = list.find(item =>
+    item.name.trim().toLowerCase() === name.trim().toLowerCase()
+  );
 
-    // Throw error if name doesn't exist
-    if (!result) {
-        throw new Error(`Unknown name: ${name}`);
-    }
+  // Throw error if name doesn't exist
+  if (!result) {
+    throw new Error(`Unknown name: ${name}`);
+  }
 
-    return result;
+  return result;
 }
 
 function buildFighter(spec = {}) {
 
-    // Copies a fighter from unit table to modify
-    const row = pickFrom(units, spec.unit?.name ?? spec.unit);
-    let fighter = { ...row };
-    fighter.template = row;
+  // Copies a fighter from unit table to modify
+  const row = pickFrom(units, spec.unit?.name ?? spec.unit);
+  let fighter = { ...row };
+  fighter.template = row;
 
-    fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
-    fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
+  fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
+  fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
 
-    // Initialize HP
-    fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
-    fighter.statMAXHP = fighter.statHP;
+  // Initialize HP
+  fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
+  fighter.statMAXHP = fighter.statHP;
 
-    // Apply class bonuses
-    fighter.statSTR += fighter.class.statSTR;
-    fighter.statMAG += fighter.class.statMAG;
-    fighter.statSKL += fighter.class.statSKL;
-    fighter.statSPD += fighter.class.statSPD;
-    fighter.statDEF += fighter.class.statDEF;
-    fighter.statBLD += fighter.class.statBLD;
+  // Apply class bonuses
+  fighter.statSTR += fighter.class.statSTR;
+  fighter.statMAG += fighter.class.statMAG;
+  fighter.statSKL += fighter.class.statSKL;
+  fighter.statSPD += fighter.class.statSPD;
+  fighter.statDEF += fighter.class.statDEF;
+  fighter.statBLD += fighter.class.statBLD;
 
-    // Apply stat caps, if applicable
-    for (const stat of cappedStats) {
-      fighter[stat] = Math.min(fighter[stat], STAT_CAP);
-    }
-    fighter.statHP = Math.min(fighter.statHP, HP_CAP);
-    fighter.statMAXHP = fighter.statHP;
+  // Apply stat caps, if applicable
+  for (const stat of cappedStats) {
+    fighter[stat] = Math.min(fighter[stat], STAT_CAP);
+  }
+  fighter.statHP = Math.min(fighter.statHP, HP_CAP);
+  fighter.statMAXHP = fighter.statHP;
 
-    // Apply weapon bonuses, if any
-    const bonus = fighter.weapon.bonus ?? {};
-    for (const stat in bonus) {
-      fighter[stat] += bonus[stat];
-    }
+  // Apply weapon bonuses, if any
+  const bonus = fighter.weapon.bonus ?? {};
+  for (const stat in bonus) {
+    fighter[stat] += bonus[stat];
+  }
 
-    // Remove duplicate skills, if any
-    fighter.skills = [...new Set([
-      ...(fighter.skills ?? []),
-      ...(fighter.class.skills ?? []),
-      ...(fighter.weapon.skills ?? [])
-    ])];
+  // Remove duplicate skills, if any
+  fighter.skills = [...new Set([
+    ...(fighter.skills ?? []),
+    ...(fighter.class.skills ?? []),
+    ...(fighter.weapon.skills ?? [])
+  ])];
 
-    // Calculate combat stats
-    fighter.statCrit = calcCrit(fighter);
-    fighter.statCritAvo = calcCritAvo(fighter.statLCK);
+  // Calculate combat stats
+  fighter.statCrit = calcCrit(fighter);
+  fighter.statCritAvo = calcCritAvo(fighter.statLCK);
 
-    let combatRange = 1;
+  let combatRange = 1;
 
-    fighter.usesMag = fighter.weapon.range === 4 ||
-        (fighter.weapon.range === 5 && combatRange === 2);
+  fighter.usesMag = fighter.weapon.range === 4 ||
+    (fighter.weapon.range === 5 && combatRange === 2);
 
-    fighter.statATK = fighter.usesMag
-        ? fighter.statMAG + fighter.weapon.might
-        : fighter.statSTR + fighter.weapon.might;
+  fighter.statATK = fighter.usesMag
+    ? fighter.statMAG + fighter.weapon.might
+    : fighter.statSTR + fighter.weapon.might;
 
-    fighter.statAS = calcAS(
-        fighter.statSPD,
-        fighter.weapon.weight,
-        fighter.statBLD,
-        fighter.usesMag
-    );
+  fighter.statAS = calcAS(
+    fighter.statSPD,
+    fighter.weapon.weight,
+    fighter.statBLD,
+    fighter.usesMag
+  );
 
-    fighter.statHit = calcHit(fighter);
-    fighter.statAvo = calcAvo(fighter);
+  fighter.statHit = calcHit(fighter);
+  fighter.statAvo = calcAvo(fighter);
 
-    return fighter;
+  return fighter;
 }
 
 function simulateDuels(spec1, spec2, iterations = 1000) {
 
-    const debugCount = {};
+  const debugCount = {};
 
-    for (let i = 0; i < iterations; i++) {
+  for (let i = 0; i < iterations; i++) {
 
-        let fighter1 = buildFighter(spec1);
-        let fighter2 = buildFighter(spec2);
+    let fighter1 = buildFighter(spec1);
+    let fighter2 = buildFighter(spec2);
 
-        // Prevent accidental random mirror matches
-        if (!spec1.unit && !spec2.unit) {
-            while (fighter1.id === fighter2.id) {
-                fighter2 = buildFighter(spec2);
-            }
-        }
-
-        let winner = duel(fighter1, fighter2);
-
-        debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
+    // Prevent accidental random mirror matches
+    if (!spec1.unit && !spec2.unit) {
+      while (fighter1.id === fighter2.id) {
+        fighter2 = buildFighter(spec2);
+      }
     }
 
-    console.log(debugCount);
-    return debugCount;
+    let winner = duel(fighter1, fighter2);
+
+    debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
+  }
+
+  console.log(debugCount);
+  return debugCount;
 }
 
 let FirstUnit = {
-    unit: "Ced",
-    class: "Sage",
-    weapon: "Forseti"
+  unit: null,
+  class: null,
+  weapon: null
 };
 
 let SecondUnit = {
-    unit: "Leif",
-    class: "Master Knight",
-    weapon: "Gae Bolg"
+  unit: null,
+  class: null,
+  weapon: null
 };
 
 simulateDuels(FirstUnit, SecondUnit, 1);
