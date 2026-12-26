@@ -96,7 +96,7 @@ export function debugUnit(unit, label) {
 
     const visiblebaseSkills = unit.template.skills?.filter(s => !hiddenSkills.includes(s));
     if (visiblebaseSkills?.length) {
-      log(`Skills: ${visibleSkills.join(", ")}`);
+      log(`Skills: ${visiblebaseSkills.join(", ")}`);
     } else { log(`Skills: None`); }
   }
 

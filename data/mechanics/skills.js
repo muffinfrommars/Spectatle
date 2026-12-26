@@ -1,6 +1,8 @@
+import * as rng from './data/rng.js';
+
 // lvl%
 function procPavise(attacker) {
-    return hitroll100(attacker.statLVL);
+    return rng.hitRoll100(attacker.statLVL);
 }
 
 // if defending
@@ -21,13 +23,13 @@ function procVantage(attacker) {
 
 // AS %
 function procAdept(attacker) {
-    return hitroll100(attacker.statAS);
+    return rng.hitRoll100(attacker.statAS);
 }
 
 // Luck*3%
 function procMiracle(attacker) {
     let proccalcMiracle = (attacker.statLCK * 3);
-    	return hitroll100(proccalcMiracle);
+    	return rng.hitRoll100(proccalcMiracle);
 }
 
 // if attacker AS & current HP > defenders
@@ -37,7 +39,7 @@ function procCharge(attacker, defender) {
 
 // Luna/Sol/Astra have skill % proc rates
 function procLunaSolAstra(attacker) {
-    return hitroll100(attacker.statSKL)
+    return rng.hitRoll100(attacker.statSKL)
 }
 
 const nihilList = [

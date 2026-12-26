@@ -114,5 +114,5 @@ export const weapons = [
     { id: 102, type: "Dark", name: "Venin", rank: "A", health: 3, range: 2, weight: 20, might: 8, hit: 70, crit: 0, brave: false, skills: ["Poison"], eff: [], rangeMin: 3, rangeMax: 10 },
     { id: 103, type: "Dark", name: "Petrify", rank: "A", health: 5, range: 2, weight: 20, might: 1, hit: 100, crit: 0, brave: false, skills: ["Petrify"], eff: [], rangeMin: 3, rangeMax: 10 },
 
-    { id: 104, type: "Item", name: "Broken Tome", rank: "*", health: null, range: 1, weight: 0, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] }
+    // { id: 104, type: "Item", name: "Broken Tome", rank: "*", health: null, range: 1, weight: 0, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] }
 ];

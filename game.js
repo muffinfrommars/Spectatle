@@ -1,13 +1,12 @@
-import { units } from './data/units.js';
-import { weapons } from './data/weapons.js';
-import { classes } from './data/classes.js';
+import * as rng from './data/mechanics/rng.js';
+import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit } from './data/debug.js';
 
-setDebugOption("finalStats", true);
+setDebugOption("finalStats", false);
 setDebugOption("baseStats", false);
 setDebugOption("classStats", false);
 setDebugOption("weapon", false);
-setDebugOption("combat", true);
+setDebugOption("combat", false);
 setDebugOption("ranks", false);
 setDebugOption("verbose", true);
 
@@ -103,9 +102,9 @@ function detectRange(attackerrange, defenderrange) {
 function singleRound(attacker, defender, isFollowUp) {
   let hitChance = Math.max(0, attacker.statHit - defender.statAvo);
 
-  if (hitRoll(hitChance)) {
+  if (rng.hitRoll(hitChance)) {
     let finalCrit = calcFinalCrit(attacker, defender, isFollowUp);
-    let isCrit = hitRoll100(finalCrit);
+    let isCrit = rng.hitRoll100(finalCrit);
 
     if (isCrit) {
       log("Critical Hit!");
@@ -117,19 +116,6 @@ function singleRound(attacker, defender, isFollowUp) {
   } else {
     log(attacker.name, " misses!");
   }
-}
-
-// rolls for hit (0-99 inclusive), with Thracia's 1% - 99% hit clamp
-function hitRoll(chanceStat) {
-  const clampedHit = Math.min(99, Math.max(1, chanceStat));
-  const RNG = Math.floor(Math.random() * 100);
-  return RNG < clampedHit;
-}
-
-// roll check for crit (0-99 inclusive)
-function hitRoll100(chanceStat) {
-  const RNG = Math.floor(Math.random() * 100);
-  return RNG < chanceStat;
 }
 
 // calculates and returns unit AS, defaults to phys AS calculation
@@ -293,7 +279,7 @@ function buildFighter(spec = {}) {
   return fighter;
 }
 
-function simulateDuels(spec1, spec2, iterations) {
+function simulateDuels(spec1, spec2, iterations = 1) {
 
   const debugCount = {};
 
@@ -314,7 +300,7 @@ function simulateDuels(spec1, spec2, iterations) {
     debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
 
     // turn off verbose after first round to prevent console spam
-    if (i === 1) {setDebugOption("verbose", false);}
+    if (i === 0) {setDebugOption("verbose", false);}
   }
 
   console.log(debugCount);
