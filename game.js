@@ -1,9 +1,18 @@
 import { units } from './data/units.js';
 import { weapons } from './data/weapons.js';
 import { classes } from './data/classes.js';
-import { setVerbose, log, debugUnit } from './data/debug.js';
+import { setDebugOption, log, debugUnit } from './data/debug.js';
 
-setVerbose(true);
+setDebugOption("baseStats", true);
+setDebugOption("classStats", false);
+setDebugOption("weapon", false);
+setDebugOption("combat", false);
+setDebugOption("ranks", false);
+setDebugOption("verbose", false);
+
+const STAT_CAP = 20;
+const HP_CAP = 80;
+const cappedStats = ["statSTR", "statMAG", "statSKL", "statSPD", "statDEF", "statBLD", "statLCK"];
 
 // WepHit + (Skill × 2) + Lck
 // TODO: Charm, Leaderhsip, Support, WeaponTriangle
@@ -134,7 +143,8 @@ function duel(a, b) {
     debugUnit(defender, "DEFENDER");
   }
 
-  while (bothAlive(attacker, defender) === true && roundNum < 100) {    log("Current Round: ", roundNum);
+  while (bothAlive(attacker, defender) === true && roundNum < 100) {    
+    log("Current Round: ", roundNum);
     log(attacker.name, " initiates");
 
     // Attacker first
@@ -197,7 +207,10 @@ function pickFrom(list, name) {
 
 function buildFighter(spec = {}) {
 
-    let fighter = { ...pickFrom(units, spec.unit?.name ?? spec.unit) };
+    // Copies a fighter from unit table to modify
+    const row = pickFrom(units, spec.unit?.name ?? spec.unit);
+    let fighter = { ...row };
+    fighter.template = row;
 
     fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
     fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
@@ -213,6 +226,26 @@ function buildFighter(spec = {}) {
     fighter.statSPD += fighter.class.statSPD;
     fighter.statDEF += fighter.class.statDEF;
     fighter.statBLD += fighter.class.statBLD;
+
+    // Apply stat caps, if applicable
+    for (const stat of cappedStats) {
+      fighter[stat] = Math.min(fighter[stat], STAT_CAP);
+    }
+    fighter.statHP = Math.min(fighter.statHP, HP_CAP);
+    fighter.statMAXHP = fighter.statHP;
+
+    // Apply weapon bonuses, if any
+    const bonus = fighter.weapon.bonus ?? {};
+    for (const stat in bonus) {
+      fighter[stat] += bonus[stat];
+    }
+
+    // Remove duplicate skills, if any
+    fighter.skills = [...new Set([
+      ...(fighter.skills ?? []),
+      ...(fighter.class.skills ?? []),
+      ...(fighter.weapon.skills ?? [])
+    ])];
 
     // Calculate combat stats
     fighter.statCrit = calcCrit(fighter);
@@ -242,6 +275,9 @@ function buildFighter(spec = {}) {
 
 function simulateDuels(spec1, spec2, iterations = 1000) {
 
+  for (let i = 0; i < iterations; i++) {
+    setDebugOption("verbose", i === 0);
+
     const debugCount = {};
 
     for (let i = 0; i < iterations; i++) {
@@ -264,17 +300,18 @@ function simulateDuels(spec1, spec2, iterations = 1000) {
     console.log(debugCount);
     return debugCount;
 }
+}
 
 let FirstUnit = {
     unit: "Ronan",
     class: "Archer",
-    weapon: "Short Sword"
+    weapon: "Elite Sword"
 };
 
 let SecondUnit = {
     unit: "Leif",
     class: "Prince",
-    weapon: "Iron Sword"
+    weapon: "Flame Sword"
 };
 
-simulateDuels(FirstUnit, SecondUnit, 1);
+simulateDuels(FirstUnit, SecondUnit, 1000);
