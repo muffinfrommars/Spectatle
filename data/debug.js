@@ -40,7 +40,7 @@ log(`========== ${label ?? "UNIT"} ==========`);    log(`Name: ${unit.name}`);
     const skillLabels = [];
     for (const skill of unit.skills) {
         const sources = [];
-        if (unit.unitSkills.includes(skill)) sources.push("unit");
+        if (unit.skills.includes(skill)) sources.push("unit");
         if (unit.class.skills.includes(skill)) sources.push("class");
         if (unit.weapon.skills.includes(skill)) sources.push("weapon");
         skillLabels.push(`${skill} (${sources.join(", ")})`);
