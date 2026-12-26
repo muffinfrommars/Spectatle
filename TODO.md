@@ -23,8 +23,10 @@ Stats:
 
 Skills Psuedocode:
 
+used skills: sol, luna, astra, wrath, adept, pavise, miracle, charge, vantage
 unused skills: steal, paragon, dance, bargain
 unique combat skills: charm, nihil, renewal
+psuedo skill: brave
 
 // lvl%
 function procPavise(attacker) {
