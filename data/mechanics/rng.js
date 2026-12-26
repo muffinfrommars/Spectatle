@@ -4,8 +4,8 @@
 // 2 - RNG using a manually implented seed
 
 export const System = {
-  mode: 2, 
-  currentSeed: 1, 
+  mode: 0, 
+  currentSeed: null, 
   seedState: 1
 };
 

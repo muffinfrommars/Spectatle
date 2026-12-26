@@ -146,8 +146,8 @@ function duel(a, b) {
   let roundNum = 1;
 
   if (debuginfo) {
+    if (setDebugOption("seedInfo", true)) {log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`)};
     debugUnit(attacker, "ATTACKER");
-    setDebugOption("seedInfo", false);
     debugUnit(defender, "DEFENDER");
   }
 
