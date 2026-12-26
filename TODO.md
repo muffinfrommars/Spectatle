@@ -1,8 +1,8 @@
 Spectatle TODO:
 
-- Create and poopulate list of units
-- Create and populate list of weapons
-- Create and populate list of skills
+- ~~Create and poopulate list of units~~
+- ~~Create and populate list of weapons~~
+- Create and implement list of skills
 
 Daily-style mechanics:
     Daily Seed
@@ -13,8 +13,8 @@ Daily-style mechanics:
 Weapons:
     Weapon Type / Unit Effectiveness
     Targeting Atk or Mag
-    Might, Weight, Rank
-    Bonus Stats / Skills
+    ~~Might, Weight~~, Rank
+ ~~Bonus Stats / Skills~~
 
 Stats:
     Implement Authority
@@ -74,7 +74,7 @@ Idea: Allies in the crowd witnessing the battle can provide bonuses such as supp
 
 Charm: Allies gain +10 Hit/Avo
 Authority: Allies/Self gain +3 Hit/Avo per star
-FCC: First hit crit cap: 20, followup is 20 * FCC (0-5)
+~~FCC: First hit crit cap: 25, followup is 20 * FCC (0-5)~~
 Renewal: 5 + (0-5) % of max HP restored
 
 Terrain:

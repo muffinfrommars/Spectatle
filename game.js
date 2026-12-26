@@ -17,7 +17,6 @@ const cappedStats = [
   "statSTR",
   "statMAG",
   "statSKL",
-  "statSKL",
   "statSPD",
   "statDEF",
   "statBLD",
@@ -44,7 +43,7 @@ function calcFinalCrit(attacker, defender, isFollowUp) {
     return Math.min(25, netCrit);
   }
 
-  const fcm = attacker.fcm ?? 1;
+  const fcm = attacker.statFCC ?? 1;
   return Math.min(100, netCrit * fcm);
 }
 

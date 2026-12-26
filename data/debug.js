@@ -9,7 +9,7 @@ const options = {
 };
 
 const STAT_LABELS = {
-statSTR: "STR",
+  statSTR: "STR",
   statMAG: "MAG",
   statSKL: "SKL",
   statSPD: "SPD",
@@ -79,8 +79,8 @@ export function debugUnit(unit, label) {
       skillLabels.push(`${skill} (${sources.join(", ")})`);
     }
 
-    if (skillLabels?.length) { log(`Skills: ${skillLabels.join(", ")}`);}
-    else { log(`Skills: None`);}
+    if (skillLabels?.length) { log(`Skills: ${skillLabels.join(", ")}`); }
+    else { log(`Skills: None`); }
   }
 
   // Base Unit Stats
@@ -93,18 +93,26 @@ export function debugUnit(unit, label) {
     log(`DEF: ${unit.template.statDEF} | BLD: ${unit.template.statBLD}`);
     log(`LCK: ${unit.template.statLCK} | FCC: ${unit.template.statFCC}`);
     log(`Leadership: ${unit.template.statLEAD}`);
-    log(`Skills: ${unit.template.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);
+
+    const visiblebaseSkills = unit.template.skills?.filter(s => !hiddenSkills.includes(s));
+    if (visiblebaseSkills?.length) {
+      log(`Skills: ${visibleSkills.join(", ")}`);
+    } else { log(`Skills: None`); }
   }
 
   // Class
   if (options.classStats) {
     log(`--- Class ---`);
-    log(`Class: ${unit.class.name} | ID: ${unit.class.id}`);
+    log(`Class: ${unit.class.name} | ID: ${unit.class.id} | Type: ${unit.class.type}`);
     log(`Class HP: ${unit.class.statBaseHP}`);
     log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);
     log(`SKL: ${unit.class.statSKL} | SPD: ${unit.class.statSPD}`);
     log(`DEF: ${unit.class.statDEF} | BLD: ${unit.class.statBLD}`);
-    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);
+    const visibleclassSkills = unit.class.skills?.filter(s => !hiddenSkills.includes(s));
+
+    if (visibleclassSkills?.length) {
+      log(`Skills: ${visibleclassSkills.join(", ")}`);
+    } else { log(`Skills: None`); }
     //log(`Relative Power: ${unit.class.relativePower}`);
   }
 
