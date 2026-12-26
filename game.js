@@ -5,10 +5,10 @@ import { setDebugOption, log, debugUnit } from './data/debug.js';
 
 setDebugOption("finalStats", true);
 setDebugOption("baseStats", true);
-setDebugOption("classStats", false);
-setDebugOption("weapon", false);
-setDebugOption("combat", false);
-setDebugOption("ranks", false);
+setDebugOption("classStats", true);
+setDebugOption("weapon", true);
+setDebugOption("combat", true);
+setDebugOption("ranks", true);
 setDebugOption("verbose", false);
 
 const STAT_CAP = 20;
