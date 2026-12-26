@@ -1,8 +1,5 @@
 import { rankA, rankB, rankC, rankD, rankE } from "./ranks.js";
 
-// Class data converted from ClassData.csv.
-// MOV, WEXP, growths, pointer entries, Unknown1-4, and DefaultMapSprite are omitted.
-
 export const classes = [
     { id: 0, name: "Cavalier", statBaseHP: 20, statSTR: 3, statMAG: 0, statSKL: 3, statSPD: 4, statDEF: 3, statBLD: 6, relativePower: 3, swordRank: rankE, lanceRank: rankE, axeRank: null, bowRank: null, staffRank: null, fireRank: null, thunderRank: null, windRank: null, lightRank: null, darkRank: null, skills: ["Mount", "MountMove"], baseClass: null },
     { id: 1, name: "LanceKnight", statBaseHP: 20, statSTR: 3, statMAG: 0, statSKL: 3, statSPD: 4, statDEF: 3, statBLD: 7, relativePower: 3, swordRank: null, lanceRank: rankE, axeRank: null, bowRank: null, staffRank: null, fireRank: null, thunderRank: null, windRank: null, lightRank: null, darkRank: null, skills: ["Mount", "MountMove"], baseClass: null },
