@@ -1,3 +1,4 @@
+import { System } from './mechanics/rng.js'
 const options = {
   finalStats: true,
   baseStats: true,
@@ -5,6 +6,7 @@ const options = {
   weapon: true,
   ranks: true,
   combat: true,
+  seedInfo: true,
   verbose: true
 };
 
@@ -59,6 +61,7 @@ function bonusNote(unit, stat) {
 export function debugUnit(unit, label) {
   log(`========== ${label ?? "UNIT"} ==========`);
   log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);
+  if (options.seedInfo) { log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`)};
 
   // Final Product Unit Stats
   if (options.finalStats) {

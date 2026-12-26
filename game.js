@@ -8,6 +8,7 @@ setDebugOption("classStats", false);
 setDebugOption("weapon", false);
 setDebugOption("combat", false);
 setDebugOption("ranks", false);
+setDebugOption("seedInfo", true);
 setDebugOption("verbose", true);
 
 const STAT_CAP = 20;
@@ -194,7 +195,7 @@ function pickFrom(list, name) {
 
   // No name specified: select randomly
   if (name === undefined || name === "none" || name === null) {
-    const randomIndex = Math.floor(Math.random() * list.length);
+    const randomIndex = Math.floor(rng.random() * list.length);
     return list[randomIndex];
   }
 
@@ -288,7 +289,7 @@ function simulateDuels(spec1, spec2, iterations = 1) {
     let fighter1 = buildFighter(spec1);
     let fighter2 = buildFighter(spec2);
 
-    // Prevent accidental random mirror matches
+    // Prevent accidental mirror matches
     if (!spec1.unit && !spec2.unit) {
       while (fighter1.id === fighter2.id) {
         fighter2 = buildFighter(spec2);

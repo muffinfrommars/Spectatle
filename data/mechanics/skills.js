@@ -1,4 +1,4 @@
-import * as rng from './data/rng.js';
+import * as rng from './data/mechanics/rng.js';
 
 // lvl%
 function procPavise(attacker) {

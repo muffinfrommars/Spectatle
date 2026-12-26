@@ -3,16 +3,48 @@
 // 1 - Fixed RNG using seed generated at 00:00 UTC
 // 2 - RNG using a manually implented seed
 
+export const System = [{
+  mode: 0, 
+  currentSeed: null, 
+  seedState: 1
+}];
+
+export function setSeed(seed, newMode = 2) {
+  System.currentSeed = seed;
+  System.seedState = seed >>> 0;
+  System.mode = newMode;
+}
+
+// mulberry32: returns float in [0, 1), akin to Math.random()
+function seededFloat() {
+  System.seedState = (System.seedState + 0x6D2B79F5) >>> 0;
+  let t = System.seedState;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+// Math.random replacement to accomdate for modes
+export function random() {
+  return System.mode === 0 ? Math.random() : seededFloat();
+}
+
+// Mode 1: Fixed RNG using seed generated at 00:00 UTC
+export function seedFromToday() {
+  const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+  setSeed(Number(today), 1);   // e.g. 20261226
+}
+
 // rolls for hit (0-99 inclusive), with Thracia's 1% - 99% hit clamp
 function hitRoll(chanceStat) {
   const clampedHit = Math.min(99, Math.max(1, chanceStat));
-  const RNG = Math.floor(Math.random() * 100);
+  const RNG = Math.floor(random() * 100);
   return RNG < clampedHit;
 }
 
 // roll check for crit (0-99 inclusive)
 function hitRoll100(chanceStat) {
-  const RNG = Math.floor(Math.random() * 100);
+  const RNG = Math.floor(random() * 100);
   return RNG < chanceStat;
 }
 
