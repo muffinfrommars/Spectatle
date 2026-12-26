@@ -3,11 +3,11 @@
 // 1 - Fixed RNG using seed generated at 00:00 UTC
 // 2 - RNG using a manually implented seed
 
-export const System = [{
-  mode: 0, 
-  currentSeed: null, 
+export const System = {
+  mode: 2, 
+  currentSeed: 1, 
   seedState: 1
-}];
+};
 
 export function setSeed(seed, newMode = 2) {
   System.currentSeed = seed;

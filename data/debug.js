@@ -59,9 +59,9 @@ function bonusNote(unit, stat) {
 }
 
 export function debugUnit(unit, label) {
+  if (options.seedInfo) { log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`)};
   log(`========== ${label ?? "UNIT"} ==========`);
   log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);
-  if (options.seedInfo) { log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`)};
 
   // Final Product Unit Stats
   if (options.finalStats) {

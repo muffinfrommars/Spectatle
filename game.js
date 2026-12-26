@@ -147,6 +147,7 @@ function duel(a, b) {
 
   if (debuginfo) {
     debugUnit(attacker, "ATTACKER");
+    setDebugOption("seedInfo", false);
     debugUnit(defender, "DEFENDER");
   }
 
@@ -295,6 +296,7 @@ function simulateDuels(spec1, spec2, iterations = 1) {
         fighter2 = buildFighter(spec2);
       }
     }
+    
 
     let winner = duel(fighter1, fighter2);
 
@@ -320,4 +322,4 @@ let SecondUnit = {
   weapon: null
 };
 
-simulateDuels(FirstUnit, SecondUnit, 2);
+simulateDuels(FirstUnit, SecondUnit, 1);
