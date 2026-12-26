@@ -14,7 +14,7 @@ export const tiles = [
     { id:12, type: "All*", name: "Fort", bonus: {statAvo: 20, statDEF: 10, healTile: true}},
 
     { id:13, type: "Indoor", name: "Floor"},
-    { id:14, type: "Indoor", name: "Throne", bonus: {statAvo: 30, statDEF: 10, healTile: true} },
+    { id:14, type: "Indoor", name: "Throne", bonus: {statAvo: 30, statDEF: 10, healTile: true}},
     { id:15, type: "Indoor", name: "Pillar", bonus: {statAvo: 30, statDEF: 2}},
     { id:16, type: "Indoor", name: "Magic Floor", bonus: {statMAG: 10}},
     { id:17, type: "Indoor", name: "Magic Circle", bonus: { statAvo: 20, statMAG: 10}},
@@ -39,3 +39,7 @@ export const tiles = [
 // Water = Fliers, Pirates
 // Mountain = Infantry, Fliers, Cav B
 // Thicket = Fliers, Bandits
+
+// Cav A = Cavalier, Lance, Bow, Axe, Sword, Troubadour, BowF
+// Cav B = Knight Lord, Duke, Master, MasterF, Paladin, PaladinF,
+//         Arch, ArchF, Mage, MageF, Great, Ranger

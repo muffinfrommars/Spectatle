@@ -18,7 +18,7 @@ const STAT_LABELS = {
   statBLD: "BLD"
 };
 
-const hiddenSkills = ["Mount", "MountMove"];
+const hiddenSkills = ["Mount", "MountMove", "Steal"];
 
 export function setDebugOption(name, value) {
   options[name] = value;

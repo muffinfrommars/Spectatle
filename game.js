@@ -5,7 +5,7 @@ import { setDebugOption, log, debugUnit } from './data/debug.js';
 
 setDebugOption("finalStats", true);
 setDebugOption("baseStats", false);
-setDebugOption("classStats", true);
+setDebugOption("classStats", false);
 setDebugOption("weapon", false);
 setDebugOption("combat", true);
 setDebugOption("ranks", false);
@@ -293,7 +293,7 @@ function buildFighter(spec = {}) {
   return fighter;
 }
 
-function simulateDuels(spec1, spec2, iterations = 1000) {
+function simulateDuels(spec1, spec2, iterations) {
 
   const debugCount = {};
 
@@ -312,6 +312,9 @@ function simulateDuels(spec1, spec2, iterations = 1000) {
     let winner = duel(fighter1, fighter2);
 
     debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
+
+    // turn off verbose after first round to prevent console spam
+    if (i === 1) {setDebugOption("verbose", false);}
   }
 
   console.log(debugCount);
@@ -330,4 +333,4 @@ let SecondUnit = {
   weapon: null
 };
 
-simulateDuels(FirstUnit, SecondUnit, 1);
+simulateDuels(FirstUnit, SecondUnit, 2);
