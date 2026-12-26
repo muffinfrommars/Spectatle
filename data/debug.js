@@ -18,12 +18,43 @@ export function log(...args) {
     }
 }
 
-function bonusNote(unit, stat) {
-    const amount = unit.weapon.bonus?.[stat];
-    if (!amount) return "";
-    return ` (+${amount} ${unit.weapon.name})`;}
+const STAT_LABELS = {
+  statSTR: "STR",
+  statMAG: "MAG",
+  statSKL: "SKL",
+  statSPD: "SPD",
+  statLCK: "LCK",
+  statDEF: "DEF",
+  statBLD: "BLD"
+};
 
 const hiddenSkills = ["Mount", "MountMove"];
+
+function bonusNote(unit, stat) {
+  const bonuses = unit?.weapon?.bonus;
+  if (!bonuses) return "";
+
+  // 1. Handle for Final Unit Display
+  if (stat !== "all") {
+    const amount = bonuses[stat];
+    if (!amount) return "";
+    return ` (+${amount} ${unit.weapon.name})`;
+  }
+
+  // 2. Loop through all bonus stats for debug
+  const notes = [];
+  for (const key in bonuses) {
+    const amount = bonuses[key];
+    if (amount) {
+      // Fallback to uppercase if key isn't in the map
+      const label = STAT_LABELS[key] || key.toUpperCase(); 
+      notes.push(`+${amount} ${label}`);
+    }
+  }
+
+  if (notes.length === 0) return "";
+  return `${notes.join(", ")}`;
+}
 
 export function debugUnit(unit, label) {
 log(`========== ${label ?? "UNIT"} ==========`);
@@ -36,7 +67,7 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}`);
     log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}`);
     log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}`);
-    log(`Leadership: ${unit.statLEAD}`);
+    log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")} | Leadership: ${unit.statLEAD}`);
    
     const skillLabels = [];
     for (const skill of unit.skills) {
@@ -47,7 +78,8 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
         if (unit.weapon.skills.includes(skill)) sources.push("weapon");
         skillLabels.push(`${skill} (${sources.join(", ")})`);
     }
-    log(`Skills: ${skillLabels.join(", ")}`);
+    if (skillLabels > 0){log(`Skills: ${skillLabels.join(", ")}`);}
+    else {log(`Skills: None`);}
     }
 
     // Base Unit Stats
@@ -71,7 +103,8 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);    
     log(`SKL: ${unit.class.statSKL} | SPD: ${unit.class.statSPD}`);
     log(`DEF: ${unit.class.statDEF} | BLD: ${unit.class.statBLD}`);
-    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);    //log(`Relative Power: ${unit.class.relativePower}`);
+    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);    
+    //log(`Relative Power: ${unit.class.relativePower}`);
     }
 
     // Weapon
@@ -83,8 +116,10 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     log(`Hit: ${unit.weapon.hit} | Crit: ${unit.weapon.crit}`);
     log(`Range: ${unit.weapon.range} | Durability: ${unit.weapon.health}`);
     log(`Brave: ${unit.weapon.brave}`);
-    log(`Skills: ${unit.weapon.skills.join(", ")}`);
-    log(`Effectiveness: ${unit.weapon.eff.join(", ")}`);
+
+    if (unit.weapon.bonus) {log(`Bonuses: ${bonusNote(unit, "all")}`);} 
+    if (unit.weapon.skills > 0) {log(`Skills: ${unit.weapon.skills.join(", ")}`);}
+    if (unit.weapon.eff > 0) {log(`Effectiveness: ${unit.weapon.eff.join(", ")}`);}
     }
 
     // Weapon Ranks
@@ -99,7 +134,7 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     // Combat Stats
     if (options.combat) {
     log(`--- Combat Stats ---`);
-    log(`ATK: ${unit.statATK} | AS: ${unit.statAS} | Avo: ${unit.statAvo}`);
-    log(`Hit: ${unit.statHit} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
+    log(`ATK: ${unit.statATK} | Hit: ${unit.statHit} | Avo: ${unit.statAvo}`);
+    log(`AS: ${unit.statAS} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
     }
 }

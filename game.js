@@ -4,11 +4,11 @@ import { classes } from './data/classes.js';
 import { setDebugOption, log, debugUnit } from './data/debug.js';
 
 setDebugOption("finalStats", true);
-setDebugOption("baseStats", true);
-setDebugOption("classStats", true);
+setDebugOption("baseStats", false);
+setDebugOption("classStats", false);
 setDebugOption("weapon", true);
 setDebugOption("combat", true);
-setDebugOption("ranks", true);
+setDebugOption("ranks", false);
 setDebugOption("verbose", true);
 
 const STAT_CAP = 20;
@@ -300,15 +300,15 @@ function simulateDuels(spec1, spec2, iterations = 1000) {
 }
 
 let FirstUnit = {
-    unit: "Ronan",
-    class: "Archer",
-    weapon: "Elite Sword"
+    unit: "Ced",
+    class: "Sage",
+    weapon: "Forseti"
 };
 
 let SecondUnit = {
     unit: "Leif",
     class: "Master Knight",
-    weapon: "Flame Sword"
+    weapon: "Gae Bolg"
 };
 
 simulateDuels(FirstUnit, SecondUnit, 1);
