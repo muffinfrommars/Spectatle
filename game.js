@@ -3,6 +3,7 @@ import { weapons } from './data/weapons.js';
 import { classes } from './data/classes.js';
 import { setDebugOption, log, debugUnit } from './data/debug.js';
 
+setDebugOption("finalStats", true);
 setDebugOption("baseStats", true);
 setDebugOption("classStats", false);
 setDebugOption("weapon", false);
@@ -275,9 +276,6 @@ function buildFighter(spec = {}) {
 
 function simulateDuels(spec1, spec2, iterations = 1000) {
 
-  for (let i = 0; i < iterations; i++) {
-    setDebugOption("verbose", i === 0);
-
     const debugCount = {};
 
     for (let i = 0; i < iterations; i++) {
@@ -300,7 +298,6 @@ function simulateDuels(spec1, spec2, iterations = 1000) {
     console.log(debugCount);
     return debugCount;
 }
-}
 
 let FirstUnit = {
     unit: "Ronan",
@@ -314,4 +311,4 @@ let SecondUnit = {
     weapon: "Flame Sword"
 };
 
-simulateDuels(FirstUnit, SecondUnit, 1000);
+simulateDuels(FirstUnit, SecondUnit, 1);

@@ -1,7 +1,8 @@
 let verbose = true;
 
 const options = {
-    FinalStats: true,
+    finalStats: true,
+    baseStats: true,
     classStats: true,
     weapon: true,
     ranks: true,
@@ -28,37 +29,14 @@ export function debugUnit(unit, label) {
 log(`========== ${label ?? "UNIT"} ==========`);    log(`Name: ${unit.name}`);
 
     // Final Product Unit Stats
-    if (options.FinalStats) {
-    log(`--- Unit Stats ---`);
+    if (options.finalStats) {
+    log(`--- Final Stats ---`);
     log(`HP: ${unit.statHP}/${unit.statMAXHP}`);
-    log(`STR: ${unit.statSTR} | MAG: ${unit.statMAG}`);
-    log(`SKL: ${unit.statSKL} | SPD: ${unit.statSPD}`);
-    log(`DEF: ${unit.statDEF} | BLD: ${unit.statBLD}`);
-    log(`LCK: ${unit.statLCK} | FCC: ${unit.statFCC}`);
+    log(`STR: ${unit.class.statSTR}${bonusNote(unit, "statSTR")} | MAG: ${unit.class.statMAG}${bonusNote(unit, "statMAG")}`);    log(`Relative Power: ${unit.class.relativePower}`);
+    log(`SKL: ${unit.class.statSKL}${bonusNote(unit, "statSKL")} | SPD: ${unit.class.statSPD}${bonusNote(unit, "statSPD")}`);    log(`Relative Power: ${unit.class.relativePower}`);
+    log(`DEF: ${unit.class.statDEF}${bonusNote(unit, "statDEF")} | BLD: ${unit.class.statBLD}${bonusNote(unit, "statBLD")}`);    log(`Relative Power: ${unit.class.relativePower}`);
     log(`Leadership: ${unit.statLEAD}`);
-    }
-
-        // Base Unit Stats
-    if (options.FinalStats) {
-    log(`--- Unit Stats ---`);
-    log(`HP: ${unit.template.statHP}`);
-    log(`STR: ${unit.template.statSTR} | MAG: ${unit.templatestatMAG}`);
-    log(`SKL: ${unit.template.statSKL} | SPD: ${unit.template.statSPD}`);
-    log(`DEF: ${unit.template.statDEF} | BLD: ${unit.statBLD}`);
-    log(`LCK: ${unit.statLCK} | FCC: ${unit.template.statFCC}`);
-    log(`Leadership: ${unit.template.statLEAD}`);
-    log(`Skills: ${unit.template.skills}`);
-    }
-
-    // Class
-    if (options.classStats) {
-    log(`--- Class ---`);
-    log(`Name: ${unit.class.name}`);
-    log(`Base HP: ${unit.class.statBaseHP}`);
-    log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}`);    log(`Relative Power: ${unit.class.relativePower}`);
-    log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}`);    log(`Relative Power: ${unit.class.relativePower}`);
-    log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}`);    log(`Relative Power: ${unit.class.relativePower}`);
-
+   
     const skillLabels = [];
     for (const skill of unit.skills) {
         const sources = [];
@@ -68,6 +46,31 @@ log(`========== ${label ?? "UNIT"} ==========`);    log(`Name: ${unit.name}`);
         skillLabels.push(`${skill} (${sources.join(", ")})`);
     }
     log(`Skills: ${skillLabels.join(", ")}`);
+    }
+
+    // Base Unit Stats
+    if (options.baseStats) {
+    log(`--- Base Stats ---`);
+    log(`ID: ${unit.id} | NAME: ${unit.name}`);
+    log(`HP: ${unit.statHP}`);
+    log(`STR: ${unit.template.statSTR} | MAG: ${unit.template.statMAG}`);
+    log(`SKL: ${unit.template.statSKL} | SPD: ${unit.template.statSPD}`);
+    log(`DEF: ${unit.template.statDEF} | BLD: ${unit.template.statBLD}`);
+    log(`LCK: ${unit.template.statLCK} | FCC: ${unit.template.statFCC}`);
+    log(`Leadership: ${unit.template.statLEAD}`);
+    log(`Skills: ${unit.template.skills}`);
+    }
+
+    // Class
+    if (options.classStats) {
+    log(`--- Class ---`);
+    log(`Class: ${unit.class.name}`);
+    log(`Class HP: ${unit.class.statBaseHP}`);
+    log(`STR: ${unit.class.statSTR}} | MAG: ${unit.class.statMAG}}`);    
+    log(`SKL: ${unit.class.statSKL}} | SPD: ${unit.class.statSPD}}`);
+    log(`DEF: ${unit.class.statDEF}} | BLD: ${unit.class.statBLD}}`);
+    log(`Skills: ${unit.class.skills}`);
+    log(`Relative Power: ${unit.class.relativePower}`);
     }
 
     // Weapon
