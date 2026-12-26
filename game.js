@@ -9,7 +9,7 @@ setDebugOption("classStats", true);
 setDebugOption("weapon", true);
 setDebugOption("combat", true);
 setDebugOption("ranks", true);
-setDebugOption("verbose", false);
+setDebugOption("verbose", true);
 
 const STAT_CAP = 20;
 const HP_CAP = 80;
@@ -307,7 +307,7 @@ let FirstUnit = {
 
 let SecondUnit = {
     unit: "Leif",
-    class: "Prince",
+    class: "Master Knight",
     weapon: "Flame Sword"
 };
 
