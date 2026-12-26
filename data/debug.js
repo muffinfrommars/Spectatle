@@ -71,8 +71,7 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     log(`STR: ${unit.class.statSTR} | MAG: ${unit.class.statMAG}`);    
     log(`SKL: ${unit.class.statSKL} | SPD: ${unit.class.statSPD}`);
     log(`DEF: ${unit.class.statDEF} | BLD: ${unit.class.statBLD}`);
-    log(`Skills: ${unit.class.skills}`);
-    //log(`Relative Power: ${unit.class.relativePower}`);
+    log(`Skills: ${unit.class.skills.filter(s => !hiddenSkills.includes(s)).join(", ")}`);    //log(`Relative Power: ${unit.class.relativePower}`);
     }
 
     // Weapon
@@ -100,7 +99,7 @@ log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name
     // Combat Stats
     if (options.combat) {
     log(`--- Combat Stats ---`);
-    log(`ATK: ${unit.statATK} | AS: ${unit.statAS}`);
-    log(`Hit: ${unit.statHit} | Crit: ${unit.statCrit}`);
+    log(`ATK: ${unit.statATK} | AS: ${unit.statAS} | Avo: ${unit.statAvo}`);
+    log(`Hit: ${unit.statHit} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
     }
 }
