@@ -6,13 +6,29 @@
 const System = {
   mode: 0, 
   currentSeed: null, 
-  seedState: 1
+  seedState: 0
 };
 
-export function setSeed(seed, newMode = 2) {
+export function setRNG(mode, seed) {
+  switch (mode) {
+    case 0:
+      random();
+      break;
+    case 1:
+      seedFromToday();
+      break;
+    case 2:
+      setSeed(seed, 2);
+      break;
+    default:
+      throw new Error(`Unknown RNG mode: ${mode}`);
+  }
+}
+
+export function setSeed(seed, currentMode = 0) {
   System.currentSeed = seed;
   System.seedState = seed >>> 0;
-  System.mode = newMode;
+  System.mode = currentMode;
 }
 
 // mulberry32: returns float in [0, 1), akin to Math.random()
@@ -24,13 +40,8 @@ function seededFloat() {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
-// Math.random replacement to accomdate for modes
-export function random() {
-    return seededFloat();;
-}
-
 // Mode 0: pick a random seed, then run on the seeded generator like every other mode
-export function seedRandom() {
+export function random() {
   setSeed(Math.floor(Math.random() * 2 ** 32), 0);
 }
 
@@ -53,6 +64,6 @@ function hitRoll100(chanceStat) {
   return RNG < chanceStat;
 }
 
-seedRandom(); 
+random(); 
 
 export { hitRoll, hitRoll100, System };

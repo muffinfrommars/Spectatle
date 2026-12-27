@@ -322,4 +322,7 @@ let SecondUnit = {
   weapon: null
 };
 
+//rng.setRNG(1);          // daily
+//rng.setRNG(2, 123);     // manual seed 123
+rng.setRNG(0);    
 simulateDuels(FirstUnit, SecondUnit, 1);
