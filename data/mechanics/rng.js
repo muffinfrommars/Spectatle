@@ -26,7 +26,12 @@ function seededFloat() {
 
 // Math.random replacement to accomdate for modes
 export function random() {
-  return System.mode === 0 ? Math.random() : seededFloat();
+    return seededFloat();;
+}
+
+// Mode 0: pick a random seed, then run on the seeded generator like every other mode
+export function seedRandom() {
+  setSeed(Math.floor(Math.random() * 2 ** 32), 0);
 }
 
 // Mode 1: Fixed RNG using seed generated at 00:00 UTC
@@ -47,5 +52,7 @@ function hitRoll100(chanceStat) {
   const RNG = Math.floor(random() * 100);
   return RNG < chanceStat;
 }
+
+seedRandom(); 
 
 export { hitRoll, hitRoll100, System };
