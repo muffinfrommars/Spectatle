@@ -4,7 +4,7 @@
 // 2 - RNG using a manually implented seed
 
 const System = {
-  mode: 0, 
+  mode: 2, 
   currentSeed: null, 
   seedState: 0
 };
@@ -12,7 +12,7 @@ const System = {
 export function setRNG(mode, seed) {
   switch (mode) {
     case 0:
-      random();
+      seedRandom();
       break;
     case 1:
       seedFromToday();
@@ -41,7 +41,7 @@ function seededFloat() {
 }
 
 // Mode 0: pick a random seed, then run on the seeded generator like every other mode
-export function random() {
+export function seedRandom() {
   setSeed(Math.floor(Math.random() * 2 ** 32), 0);
 }
 
@@ -64,6 +64,6 @@ function hitRoll100(chanceStat) {
   return RNG < chanceStat;
 }
 
-random(); 
+seedRandom(); 
 
 export { hitRoll, hitRoll100, System };

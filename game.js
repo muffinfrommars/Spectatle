@@ -196,7 +196,7 @@ function pickFrom(list, name) {
 
   // No name specified: select randomly
   if (name === undefined || name === "none" || name === null) {
-    const randomIndex = Math.floor(rng.random() * list.length);
+    const randomIndex = Math.floor(rng.seedRandom() * list.length);
     return list[randomIndex];
   }
 
