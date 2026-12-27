@@ -1,6 +1,6 @@
 import * as rng from './data/mechanics/rng.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
-import { setDebugOption, log, debugUnit } from './data/debug.js';
+import { setDebugOption, log, debugUnit, debugSeed } from './data/debug.js';
 
 setDebugOption("finalStats", false);
 setDebugOption("baseStats", false);
@@ -146,7 +146,7 @@ function duel(a, b) {
   let roundNum = 1;
 
   if (debuginfo) {
-    if (setDebugOption("seedInfo", true)) {log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`)};
+    debugSeed();
     debugUnit(attacker, "ATTACKER");
     debugUnit(defender, "DEFENDER");
   }

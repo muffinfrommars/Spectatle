@@ -58,6 +58,12 @@ function bonusNote(unit, stat) {
   return `${notes.join(", ")}`;
 }
 
+export function debugSeed() {
+  if (options.seedInfo) {
+    log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`);
+  }
+}
+
 export function debugUnit(unit, label) {
   log(`========== ${label ?? "UNIT"} ==========`);
   log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);

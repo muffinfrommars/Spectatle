@@ -3,7 +3,7 @@
 // 1 - Fixed RNG using seed generated at 00:00 UTC
 // 2 - RNG using a manually implented seed
 
-export const System = {
+const System = {
   mode: 0, 
   currentSeed: null, 
   seedState: 1
@@ -48,4 +48,4 @@ function hitRoll100(chanceStat) {
   return RNG < chanceStat;
 }
 
-export { hitRoll, hitRoll100 };
+export { hitRoll, hitRoll100, System };
