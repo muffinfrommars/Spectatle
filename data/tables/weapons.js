@@ -28,7 +28,7 @@ export const weapons = [
     { id: 24, type: "Sword", name: "Mareeta's Sword", rank: "*", health: 60, range: 1, weight: 6, might: 11, hit: 70, crit: 20, brave: true, skills: ["Nihil"], exclusive: ["Mareeta"], eff: [] },
     { id: 25, type: "Sword", name: "Beowulf's Blade", rank: "*", health: 60, range: 1, weight: 13, might: 16, hit: 70, crit: 30, brave: false, skills: ["Vantage", "Wrath"], exclusive: ["Diarmuid", "Fergus"], eff: [] },
     { id: 26, type: "Sword", name: "Blessed Sword", rank: "*", health: 60, range: 1, weight: 11, might: 17, hit: 65, crit: 20, brave: true, skills: ["Miracle"], bonus: { statMAG: 10 }, exclusive: ["Olwen", "Reinhardt"], eff: ["Horseback"] },
-    { id: 27, type: "Sword", name: "Bragi Sword", rank: "*", health: 60, range: 1, weight: 12, might: 15, hit: 70, crit: 0, brave: false, skills: ["Miracle", "NegateLoptyr"], exclusive: ["Leif", "Nanna", "Diarmuid", "Fergus"], eff: ["Armored"] },
+    { id: 27, type: "Sword", name: "Bragi's Blade", rank: "*", health: 60, range: 1, weight: 12, might: 15, hit: 70, crit: 0, brave: false, skills: ["Miracle", "NegateLoptyr"], exclusive: ["Leif", "Nanna", "Diarmuid", "Fergus"], eff: ["Armored"] },
     { id: 28, type: "Sword", name: "Loptyrian Fang", rank: "*", health: 60, range: 1, weight: 20, might: 15, hit: 70, crit: 0, brave: false, skills: ["HalveAttack"], exclusive: ["Raydrik", "Mus"], bonus: { statMAG: 20 }, eff: [] },
     { id: 29, type: "Sword", name: "Shortsword", rank: "E", health: 40, range: 1, weight: 8, might: 6, hit: 75, crit: 0, brave: false, skills: [], eff: [] },
     { id: 30, type: "Sword", name: "Greatsword", rank: "B", health: 20, range: 1, weight: 16, might: 15, hit: 55, crit: 0, brave: false, skills: [], eff: [] },
@@ -112,7 +112,27 @@ export const weapons = [
     { id: 100, type: "Dark", name: "Hel", rank: "*", health: 3, range: 4, weight: 20, might: -1, hit: 60, crit: 0, brave: false, skills: ["Hel"], eff: [] },
     { id: 101, type: "Dark", name: "Loptous", rank: "E", health: 3, range: 4, weight: 15, might: 0, hit: 60, crit: 0, brave: false, skills: [], eff: [] },
     { id: 102, type: "Dark", name: "Venin", rank: "A", health: 3, range: 2, weight: 20, might: 8, hit: 70, crit: 0, brave: false, skills: ["Poison"], eff: [], rangeMin: 3, rangeMax: 10 },
-    { id: 103, type: "Dark", name: "Petrify", rank: "A", health: 5, range: 2, weight: 20, might: 1, hit: 100, crit: 0, brave: false, skills: ["Petrify"], eff: [], rangeMin: 3, rangeMax: 10 },
+    { id: 103, type: "Dark", name: "Petrify", rank: "*", health: 5, range: 2, weight: 20, might: 1, hit: 100, crit: 0, brave: false, skills: ["Petrify"], eff: [], rangeMin: 3, rangeMax: 10 },
 
     // { id: 104, type: "Item", name: "Broken Tome", rank: "*", health: null, range: 1, weight: 0, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] }
+];
+
+export const weaponLocks = [
+    { name: "Light Brand", unit: "Leif" },
+    { name: "Brave Lance", unit: "Finn" },
+    { name: "Earth Sword", unit: "Nanna" },
+    { name: "Shadow Sword", unit: "Mareeta" },
+    { name: "Mareeta's Sword", unit: "Mareeta" },
+    { name: "Vogue", unit: "Osian" },
+    { name: "Grafcalibur", unit: "Asbel" },
+    { name: "Dragonpike", unit: ["Deen", "Altena"] },
+    { name: "Beowulf's Blade", unit: ["Fergus", "Diarmuid"] },
+    { name: "Dire Thunder", unit: ["Olwen", "Reinhardt"] },
+    { name: "Bragi's Blade", unit: ["Leif", "Nanna", "Diarmuid", "Fergus"] },
+    { name: "Forseti", unit: "Ced" },
+    { name: "Loptyrian Fang", unit: ["Raydrik", "Mus"] },
+    { name: "Hel", unit: ["Veld"] },
+    { name: "Petrify", unit: ["Veld"] },
+    { name: "Gae Bolg", unit: "Altena" },
+    { name: "Gungir", unit: ["Travant", "Arion"] },
 ];
