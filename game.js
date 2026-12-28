@@ -196,7 +196,7 @@ function pickFrom(list, name) {
 
   // No name specified: select randomly
   if (name === undefined || name === "none" || name === null) {
-    const randomIndex = Math.floor(rng.seedRandom() * list.length);
+    const randomIndex = Math.floor(rng.random() * list.length);
     return list[randomIndex];
   }
 
@@ -323,6 +323,6 @@ let SecondUnit = {
 };
 
 //rng.setRNG(1);          // daily
-//rng.setRNG(2, 123);     // manual seed 123
-rng.setRNG(0);    
+rng.setRNG(2, 20261228);     // manual seed 123
+//rng.setRNG(0);    
 simulateDuels(FirstUnit, SecondUnit, 1);

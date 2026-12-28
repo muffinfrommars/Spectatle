@@ -32,7 +32,7 @@ export function setSeed(seed, currentMode = 0) {
 }
 
 // mulberry32: returns float in [0, 1), akin to Math.random()
-function seededFloat() {
+export function random() {
   System.seedState = (System.seedState + 0x6D2B79F5) >>> 0;
   let t = System.seedState;
   t = Math.imul(t ^ (t >>> 15), t | 1);
