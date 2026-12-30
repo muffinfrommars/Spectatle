@@ -315,18 +315,18 @@ function simulateDuels(spec1, spec2, iterations = 1) {
 }
 
 let FirstUnit = {
-  unit: null,
-  class: 'Duke Knight',
-  weapon: 'Iron Sword'
+  unit: 'Dalsin',
+  class: 'General',
+  weapon: 'Blessed Sword'
 };
 
 let SecondUnit = {
-  unit: null,
-  class: null,
-  weapon: 'Ridersbane'
+  unit: 'Finn',
+  class: 'Duke Knight',
+  weapon: 'Meisterschwert'
 };
 
 //rng.setRNG(1);          // daily
 //rng.setRNG(2, 20261230);     // manual seed 123
 rng.setRNG(0);    
-simulateDuels(FirstUnit, SecondUnit, 1);
+simulateDuels(FirstUnit, SecondUnit, 10);
