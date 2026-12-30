@@ -127,6 +127,7 @@ export const weaponLocks = [
     { name: "Grafcalibur", unit: "Asbel" },
     { name: "Dragonpike", unit: ["Deen", "Altena"] },
     { name: "Beowulf's Blade", unit: ["Fergus", "Diarmuid"] },
+    { name: "Blessed Sword", unit: ["Olwen", "Reinhardt"] },
     { name: "Dire Thunder", unit: ["Olwen", "Reinhardt"] },
     { name: "Bragi's Blade", unit: ["Leif", "Nanna", "Diarmuid", "Fergus"] },
     { name: "Forseti", unit: "Ced" },
