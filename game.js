@@ -1,4 +1,5 @@
 import * as rng from './data/mechanics/rng.js';
+import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit, debugSeed } from './data/debug.js';
 
@@ -6,7 +7,7 @@ setDebugOption("finalStats", false);
 setDebugOption("baseStats", false);
 setDebugOption("classStats", false);
 setDebugOption("weapon", false);
-setDebugOption("combat", false);
+setDebugOption("combat", true);
 setDebugOption("ranks", false);
 setDebugOption("seedInfo", true);
 setDebugOption("verbose", true);
@@ -145,6 +146,8 @@ function duel(a, b) {
   let defender = b;
   let roundNum = 1;
 
+  applyMatchupModifiers(a, b);
+
   if (debuginfo) {
     debugSeed();
     debugUnit(attacker, "ATTACKER");
@@ -219,6 +222,7 @@ function buildFighter(spec = {}) {
   const row = pickFrom(units, spec.unit?.name ?? spec.unit);
   let fighter = { ...row };
   fighter.template = row;
+  fighter.mods = [];
 
   fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
   fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
@@ -312,17 +316,17 @@ function simulateDuels(spec1, spec2, iterations = 1) {
 
 let FirstUnit = {
   unit: null,
-  class: null,
-  weapon: null
+  class: 'Duke Knight',
+  weapon: 'Iron Sword'
 };
 
 let SecondUnit = {
   unit: null,
   class: null,
-  weapon: null
+  weapon: 'Ridersbane'
 };
 
 //rng.setRNG(1);          // daily
-rng.setRNG(2, 20261228);     // manual seed 123
-//rng.setRNG(0);    
+//rng.setRNG(2, 20261230);     // manual seed 123
+rng.setRNG(0);    
 simulateDuels(FirstUnit, SecondUnit, 1);

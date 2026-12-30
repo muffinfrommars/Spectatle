@@ -58,6 +58,13 @@ function bonusNote(unit, stat) {
   return `${notes.join(", ")}`;
 }
 
+function modNote(unit, stat) {
+  const notes = unit.mods
+    .filter(m => m.stat === stat)
+    .map(m => `${m.amount > 0 ? "+" : ""}${m.amount} from ${m.source}`);
+  return notes.length ? ` (${notes.join(", ")})` : "";
+}
+
 export function debugSeed() {
   if (options.seedInfo) {
     log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`);
@@ -162,7 +169,7 @@ export function debugUnit(unit, label) {
   // Combat Stats
   if (options.combat) {
     log(`--- Combat Stats ---`);
-    log(`ATK: ${unit.statATK} | Hit: ${unit.statHit} | Avo: ${unit.statAvo}`);
+    log(`ATK: ${unit.statATK}${modNote(unit, "statATK")} | Hit: ${unit.statHit}${modNote(unit, "statHit")} | Avo: ${unit.statAvo}${modNote(unit, "statAvo")}`);
     log(`AS: ${unit.statAS} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
   }
 }

@@ -121,3 +121,36 @@ export const classes = [
     { id: 26, type: "Armored", name: "Emperor", statBaseHP: 26, statSTR: 7, statMAG: 1, statSKL: 5, statSPD: 2, statDEF: 12, statBLD: 5, relativePower: 4, swordRank: rankE, lanceRank: rankE, axeRank: rankE, bowRank: rankE, staffRank: null, fireRank: null, thunderRank: null, windRank: null, lightRank: null, darkRank: null, skills: ["Charm", "Pavise"], baseClass: null },
     { id: 27, type: "Armored", name: "Baron", statBaseHP: 26, statSTR: 10, statMAG: 3, statSKL: 6, statSPD: 3, statDEF: 15, statBLD: 10, relativePower: 5, swordRank: rankD, lanceRank: rankD, axeRank: rankD, bowRank: rankD, staffRank: rankD, fireRank: rankD, thunderRank: rankD, windRank: rankD, lightRank: null, darkRank: null, skills: ["Pavise"], baseClass: "Armored Sword" },
 ];
+
+// Promotion table: stat gains and weapon rank changes when a class promotes.
+// Class names are the ones used on the wiki (e.g. Social Knight, Axe Armour), not the names in the classes table.
+// ranks: { up: N } raises the rank by N levels (negative lowers it); { min: rankX } sets the rank to at least X.
+// Needs rankA-rankE imported at the top of the file.
+export const promoTable = [
+  { from: "Lord", to: "Prince", stats: { STR: 1, MAG: 1, SKL: 1, SPD: 1, DEF: 1, BLD: 0, MOV: 0 }, ranks: [] },
+  { from: "Social Knight", to: "Paladin", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Sword", up: 1 }] },
+  { from: "Troubadour", to: "Paladin", stats: { STR: 1, MAG: 3, SKL: 1, SPD: 3, DEF: 1, BLD: 1, MOV: 1 }, ranks: [{ type: "Sword", up: 1 }] },
+  { from: "Free Knight", to: "Forrest Knight", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 3, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Sword", up: 1 }] },
+  { from: "Lance Knight", to: "Duke Knight", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Lance", up: 1 }] },
+  { from: "Axe Knight", to: "Great Knight", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Axe", up: 1 }] },
+  { from: "Armored Axe", to: "General", stats: { STR: 3, MAG: 1, SKL: 5, SPD: 2, DEF: 4, BLD: 1, MOV: 1 }, ranks: [{ type: "Sword", min: rankE }, { type: "Lance", min: rankE }, { type: "Bow", min: rankE }] },
+  { from: "Axe Fighter", to: "Mercenary", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 3, DEF: 3, BLD: 0, MOV: 0 }, ranks: [{ type: "Sword", min: rankD }] },
+  { from: "Swordfighter", to: "Mercenary", stats: { STR: 3, MAG: 1, SKL: 2, SPD: 2, DEF: 3, BLD: 2, MOV: 0 }, ranks: [{ type: "Sword", up: 1 }, { type: "Axe", min: rankE }] },
+  { from: "Swordfighter", to: "Swordmaster", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 3, DEF: 2, BLD: 0, MOV: 1 }, ranks: [{ type: "Sword", up: 2 }] },
+  { from: "Bow Fighter", to: "Sniper (M)", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 3, DEF: 2, BLD: 1, MOV: 0 }, ranks: [{ type: "Bow", up: 1 }] },
+  { from: "Bow Fighter", to: "Sniper (F)", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 3, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Bow", up: 1 }] },
+  { from: "Arch Knight", to: "Bow Knight", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Bow", up: 1 }] },
+  { from: "Brigand", to: "Warrior", stats: { STR: 3, MAG: 1, SKL: 5, SPD: 6, DEF: 3, BLD: 1, MOV: 0 }, ranks: [{ type: "Axe", up: 1 }, { type: "Bow", min: rankE }] },
+  { from: "Pegasus Rider", to: "Pegasus Knight", stats: { STR: 2, MAG: 2, SKL: 2, SPD: 2, DEF: 1, BLD: 1, MOV: 1 }, ranks: [{ type: "Lance", up: 1 }] },
+  { from: "Dragon Rider", to: "Dragon Knight", stats: { STR: 2, MAG: 1, SKL: 3, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Lance", up: 1 }] },
+  { from: "Priest", to: "High Priest", stats: { STR: 0, MAG: 3, SKL: 1, SPD: 1, DEF: 1, BLD: 0, MOV: 1 }, ranks: [{ type: "Staff", up: 1 }, { type: "Light", min: rankE }] },
+  { from: "Sister", to: "Sage", stats: { STR: 0, MAG: 6, SKL: 5, SPD: 5, DEF: 3, BLD: 1, MOV: 2 }, ranks: [{ type: "Staff", up: 1 }, { type: "Fire", up: 1 }, { type: "Thunder", up: 1 }, { type: "Wind", up: 1 }, { type: "Light", up: 1 }] },
+  { from: "Bard", to: "Sage", stats: { STR: 0, MAG: 6, SKL: 6, SPD: 4, DEF: 4, BLD: 1, MOV: 1 }, ranks: [{ type: "Staff", min: rankD }, { type: "Fire", up: 1 }, { type: "Thunder", up: 1 }, { type: "Wind", up: 1 }, { type: "Light", up: 2 }] },
+  { from: "Mage", to: "Sage", stats: { STR: 0, MAG: 5, SKL: 5, SPD: 6, DEF: 4, BLD: 1, MOV: 1 }, ranks: [{ type: "Staff", min: rankD }, { type: "Fire", up: 1 }, { type: "Thunder", up: 1 }, { type: "Light", min: rankC }] },
+  { from: "Mage", to: "Mage Knight", stats: { STR: 3, MAG: 2, SKL: 3, SPD: 1, DEF: 3, BLD: 1, MOV: 2 }, ranks: [{ type: "Sword", min: rankD }, { type: "Fire", up: 1 }, { type: "Thunder", up: 1 }] },
+  { from: "Loputo Mage", to: "Dark Mage", stats: { STR: 0, MAG: 3, SKL: 2, SPD: 0, DEF: 4, BLD: 1, MOV: 0 }, ranks: [{ type: "Staff", up: 1 }] },
+  { from: "Thief", to: "Thief Fighter", stats: { STR: 3, MAG: 1, SKL: 2, SPD: 2, DEF: 2, BLD: 1, MOV: 0 }, ranks: [{ type: "Sword", up: 1 }] },
+  { from: "Thief", to: "Dancer", stats: { STR: 0, MAG: 0, SKL: -1, SPD: -5, DEF: 0, BLD: 0, MOV: -1 }, ranks: [] },
+  { from: "Thief Fighter", to: "Dancer", stats: { STR: -3, MAG: -1, SKL: -3, SPD: -7, DEF: -2, BLD: -1, MOV: -1 }, ranks: [{ type: "Sword", up: -1 }] },
+  { from: "Dancer", to: "Thief Fighter", stats: { STR: 3, MAG: 1, SKL: 2, SPD: 2, DEF: 2, BLD: 1, MOV: 1 }, ranks: [{ type: "Sword", up: 1 }] },
+];

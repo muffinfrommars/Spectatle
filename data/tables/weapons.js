@@ -136,4 +136,8 @@ export const weaponLocks = [
     { name: "Petrify", unit: ["Veld"] },
     { name: "Gae Bolg", unit: "Altena" },
     { name: "Gungir", unit: ["Travant", "Arion"] },
+    { name: "Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
+    { name: "Iron Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
+    { name: "Killer Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
+    { name: "Venin Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
 ];
