@@ -116,28 +116,3 @@ export const weapons = [
 
     // { id: 104, type: "Item", name: "Broken Tome", rank: "*", health: null, range: 1, weight: 0, might: 0, hit: 0, crit: 0, brave: false, skills: [], eff: [] }
 ];
-
-export const weaponLocks = [
-    { name: "Light Brand", unit: "Leif" },
-    { name: "Brave Lance", unit: "Finn" },
-    { name: "Earth Sword", unit: "Nanna" },
-    { name: "Shadow Sword", unit: "Mareeta" },
-    { name: "Mareeta's Sword", unit: "Mareeta" },
-    { name: "Vogue", unit: "Osian" },
-    { name: "Grafcalibur", unit: "Asbel" },
-    { name: "Dragonpike", unit: ["Deen", "Altena"] },
-    { name: "Beowulf's Blade", unit: ["Fergus", "Diarmuid"] },
-    { name: "Blessed Sword", unit: ["Olwen", "Reinhardt"] },
-    { name: "Dire Thunder", unit: ["Olwen", "Reinhardt"] },
-    { name: "Bragi's Blade", unit: ["Leif", "Nanna", "Diarmuid", "Fergus"] },
-    { name: "Forseti", unit: "Ced" },
-    { name: "Loptyrian Fang", unit: ["Raydrik", "Mus"] },
-    { name: "Hel", unit: ["Veld"] },
-    { name: "Petrify", unit: ["Veld"] },
-    { name: "Gae Bolg", unit: "Altena" },
-    { name: "Gungir", unit: ["Travant", "Arion"] },
-    { name: "Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
-    { name: "Iron Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
-    { name: "Killer Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
-    { name: "Venin Ballista", class: ["Ballistician", "Iron Ballistician", "Killer Ballistician", "Venin Ballistician"] },
-];

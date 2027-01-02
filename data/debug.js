@@ -1,4 +1,6 @@
 import { System } from './mechanics/rng.js'
+import { filters } from "./mechanics/equip.js";
+
 const options = {
   finalStats: true,
   baseStats: true,
@@ -69,6 +71,14 @@ export function debugSeed() {
   if (options.seedInfo) {
     log(`RNG Mode: ${System.mode} | Seed: ${System.currentSeed}`);
   }
+}
+
+export function debugFilters() {
+  if (!options.filterInfo) return;
+  const list = Object.entries(filters)
+    .map(([name, on]) => `${name}: ${on ? "ON" : "off"}`)
+    .join(", ");
+  log(`Filters: ${list}`);
 }
 
 export function debugUnit(unit, label) {

@@ -1,5 +1,6 @@
 import * as rng from './data/mechanics/rng.js';
 import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
+import { canEquip } from './data/mechanics/equip.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit, debugSeed } from './data/debug.js';
 
@@ -224,8 +225,26 @@ function buildFighter(spec = {}) {
   fighter.template = row;
   fighter.mods = [];
 
-  fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
-  fighter.weapon = pickFrom(weapons, spec.weapon?.name ?? spec.weapon);
+  const usableWeapons = weapons.filter(w => canEquip(fighter, w));
+
+  if (usableWeapons.length === 0) {
+    throw new Error(`${fighter.name} (${fighter.class.name}) has no usable weapons`);
+  }
+
+  fighter.weapon = pickFrom(usableWeapons, spec.weapon?.name ?? spec.weapon);
+
+  if (named) {
+    fighter.weapon = pickFrom(weapons, named);   // named: no filtering
+    if (!canEquip(fighter, fighter.weapon)) {
+      log(`Override: ${fighter.name} (${fighter.class.name}) can't normally equip ${named}`);
+    }
+  } else {
+    const usable = weapons.filter(w => canEquip(fighter, w));
+    if (usable.length === 0) throw new Error(`${fighter.name} has no usable weapons`);
+    fighter.weapon = pickFrom(usable, undefined);
+  }
+
+  fighter.weapon = pickFrom(usableWeapons, spec.weapon?.name ?? spec.weapon);
 
   // Initialize HP
   fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
@@ -300,14 +319,14 @@ function simulateDuels(spec1, spec2, iterations = 1) {
         fighter2 = buildFighter(spec2);
       }
     }
-    
+
 
     let winner = duel(fighter1, fighter2);
 
     debugCount[winner.name] = (debugCount[winner.name] ?? 0) + 1;
 
     // turn off verbose after first round to prevent console spam
-    if (i === 0) {setDebugOption("verbose", false);}
+    if (i === 0) { setDebugOption("verbose", false); }
   }
 
   console.log(debugCount);
@@ -317,16 +336,16 @@ function simulateDuels(spec1, spec2, iterations = 1) {
 let FirstUnit = {
   unit: 'Dalsin',
   class: 'General',
-  weapon: 'Blessed Sword'
+  weapon: 'Short Sword'
 };
 
 let SecondUnit = {
   unit: 'Finn',
   class: 'Duke Knight',
-  weapon: 'Meisterschwert'
+  weapon: 'Iron Lance'
 };
 
-//rng.setRNG(1);          // daily
+rng.setRNG(1);          // daily
 //rng.setRNG(2, 20261230);     // manual seed 123
-rng.setRNG(0);    
+//rng.setRNG(0);
 simulateDuels(FirstUnit, SecondUnit, 10);
