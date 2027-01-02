@@ -9,7 +9,8 @@ const options = {
   ranks: true,
   combat: true,
   seedInfo: true,
-  verbose: true
+  verbose: true,
+  filterInfo: true
 };
 
 const STAT_LABELS = {
@@ -74,7 +75,7 @@ export function debugSeed() {
 }
 
 export function debugFilters() {
-  if (!options.filterInfo) return;
+  if (options.filterInfo) return;
   const list = Object.entries(filters)
     .map(([name, on]) => `${name}: ${on ? "ON" : "off"}`)
     .join(", ");

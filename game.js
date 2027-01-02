@@ -2,7 +2,7 @@ import * as rng from './data/mechanics/rng.js';
 import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
 import { canEquip } from './data/mechanics/equip.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
-import { setDebugOption, log, debugUnit, debugSeed } from './data/debug.js';
+import { setDebugOption, log, debugUnit, debugSeed, debugFilters } from './data/debug.js';
 
 setDebugOption("finalStats", false);
 setDebugOption("baseStats", false);
@@ -12,6 +12,7 @@ setDebugOption("combat", true);
 setDebugOption("ranks", false);
 setDebugOption("seedInfo", true);
 setDebugOption("verbose", true);
+setDebugOption("filterInfo", true);
 
 const STAT_CAP = 20;
 const HP_CAP = 80;
@@ -225,27 +226,24 @@ function buildFighter(spec = {}) {
   fighter.template = row;
   fighter.mods = [];
 
-  const usableWeapons = weapons.filter(w => canEquip(fighter, w));
+  // Class: named or random
+  fighter.class = pickFrom(classes, spec.class?.name ?? spec.class);
 
-  if (usableWeapons.length === 0) {
-    throw new Error(`${fighter.name} (${fighter.class.name}) has no usable weapons`);
-  }
-
-  fighter.weapon = pickFrom(usableWeapons, spec.weapon?.name ?? spec.weapon);
+  // Weapon: named picks bypass the filters, random picks use them
+  const named = spec.weapon?.name ?? spec.weapon;
 
   if (named) {
-    fighter.weapon = pickFrom(weapons, named);   // named: no filtering
+    fighter.weapon = pickFrom(weapons, named);
     if (!canEquip(fighter, fighter.weapon)) {
       log(`Override: ${fighter.name} (${fighter.class.name}) can't normally equip ${named}`);
     }
   } else {
     const usable = weapons.filter(w => canEquip(fighter, w));
-    if (usable.length === 0) throw new Error(`${fighter.name} has no usable weapons`);
+    if (usable.length === 0) {
+      throw new Error(`${fighter.name} (${fighter.class.name}) has no usable weapons`);
+    }
     fighter.weapon = pickFrom(usable, undefined);
   }
-
-  fighter.weapon = pickFrom(usableWeapons, spec.weapon?.name ?? spec.weapon);
-
   // Initialize HP
   fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
   fighter.statMAXHP = fighter.statHP;
