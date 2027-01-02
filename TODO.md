@@ -11,10 +11,10 @@ Daily-style mechanics:
     Stat Tracking
 
 Weapons:
-    Weapon Type / Unit Effectiveness
+ ~~Weapon Type / Unit Effectiveness~~
  ~~Targeting Atk or Mag~~
-    ~~Might, Weight~~, Rank
- ~~Bonus Stats / Skills~~
+ ~~Might, Weight, Rank
+~~ ~~Bonus Stats /~~ Skills
 
 Stats:
     Implement Authority
@@ -34,7 +34,6 @@ Charm: Allies gain +10 Hit/Avo
 Authority: Allies/Self gain +3 Hit/Avo per star
 ~~FCC: First hit crit cap: 25, followup is 20 * FCC (0-5)~~
 Renewal: 5 + (0-5) % of max HP restored
-
 
 Units TODO:
 
@@ -77,7 +76,7 @@ Daily mechanics:
 
 		- Display basic information about both units, much like vanilla FE5
 
-		- 
+		-
 
 	- Seven consecutive matches
 

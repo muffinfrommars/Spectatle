@@ -7,8 +7,14 @@ const options = {
   baseStats: true,
   classStats: true,
   weapon: true,
+  skills: true,
+  hiddenSkills: false,
   ranks: true,
   combat: true,
+  rngRolls: false,
+  skillsInCombat: true,
+  bonusSources: true,
+  illegalIndicators: true,
   seedInfo: true,
   filterInfo: true,
   tileInfo: true
@@ -28,10 +34,14 @@ const STAT_LABELS = {
   statAS: "AS"
 };
 
-const hiddenSkills = ["Mount", "MountMove", "Steal"];
+const hiddenSkills = ["Mount", "MountMove", "Steal", "Anchor"];
 
 export function setDebugOption(name, value) {
   options[name] = value;
+}
+
+export function getDebugOption(name) {
+  return options[name];
 }
 
 export function log(...args) {
@@ -110,7 +120,8 @@ export function debugUnit(unit, label) {
     log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")}${modNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}${modNote(unit, "statMAG")}`);
     log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")}${modNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}${modNote(unit, "statSPD")}`);
     log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")}${modNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}${modNote(unit, "statBLD")}`);
-    log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")}${modNote(unit, "statLCK")} | Leadership: ${unit.statLEAD}`);
+    log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")}${modNote(unit, "statLCK")} | FCC: ${unit.template.statFCC}`);
+    log(`Leadership: ${unit.statLEAD}`);
 
     const skillLabels = [];
     for (const skill of unit.skills) {

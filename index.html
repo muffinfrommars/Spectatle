@@ -1,12 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <link href="style.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spectatle</title>
 </head>
+
 <body>
-<script type="module" src="game.js"></script>
+    <main class="page-shell">
+        <header class="hero">
+            <p class="eyebrow">SPECTATLE</p>
+            <h3>Fire Emblem: Thracia 776 Gamble Simulator</h3>
+        </header>
+
+        <section class="matchup" aria-label="Fighter matchup">
+            <article class="fighter-card" id="fighter-one"></article>
+            <div class="versus" aria-hidden="true">VS</div>
+            <article class="fighter-card" id="fighter-two"></article>
+        </section>
+
+        <section class="bet-panel" id="bet-panel">
+            <p class="section-label">Choose your contestant</p>
+            <div class="bet-actions">
+                <button class="bet-button" id="bet-one" type="button">
+                    Bet on <span id="bet-fighter-one-name"></span>
+                </button>
+
+                <button class="bet-button" id="bet-two" type="button">
+                    Bet on <span id="bet-fighter-two-name"></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="battle-panel" id="battle-panel" hidden>
+            <div class="battle-heading">
+                <p class="section-label">Battle in progress</p>
+                <span id="round-label">Round 1</span>
+            </div>
+            <div class="health-row">
+                <div>
+                    <strong id="health-one-name"></strong>
+                    <div class="health-track"><span id="health-one"></span></div>
+                </div>
+                <div>
+                    <strong id="health-two-name"></strong>
+                    <div class="health-track"><span id="health-two"></span></div>
+                </div>
+            </div>
+            <div class="combat-log" id="combat-log" aria-live="polite"></div>
+        </section>
+
+        <section class="result-panel" id="result-panel" hidden aria-live="polite">
+            <p class="section-label">Result</p>
+            <h2 id="result-title"></h2>
+            <p id="result-detail"></p>
+            <button id="next-battle" type="button">New matchup</button>
+        </section>
+
+        <section class="manual-fighters" aria-labelledby="manual-fighters-title">
+            <div>
+                <p class="section-label">Manual lineup</p>
+            </div>
+            <div class="manual-fighter-grid">
+                <fieldset>
+                    <legend>Contestant 1</legend>
+                    <label>Name <input id="fighter-one-name" type="text" list="unit-names" placeholder="Random"></label>
+                    <label>Class <input id="fighter-one-class" type="text" list="class-names"
+                            placeholder="Random"></label>
+                    <label>Weapon <input id="fighter-one-weapon" type="text" list="weapon-names"
+                            placeholder="Random"></label>
+                    <label>Tile <input id="fighter-one-tile" type="text" list="tile-names" placeholder="Random"></label>
+                    <label>Skills <input id="fighter-one-skills" type="text" placeholder="Comma-separated"></label>
+                </fieldset>
+                <fieldset>
+                    <legend>Contestant 2</legend>
+                    <label>Name <input id="fighter-two-name" type="text" list="unit-names" placeholder="Random"></label>
+                    <label>Class <input id="fighter-two-class" type="text" list="class-names"
+                            placeholder="Random"></label>
+                    <label>Weapon <input id="fighter-two-weapon" type="text" list="weapon-names"
+                            placeholder="Random"></label>
+                    <label>Tile <input id="fighter-two-tile" type="text" list="tile-names" placeholder="Random"></label>
+                    <label>Skills <input id="fighter-two-skills" type="text" placeholder="Comma-separated"></label>
+                </fieldset>
+            </div>
+            <fieldset class="manual-rng">
+                <legend>RNG mode</legend>
+                <div id="rng-controls" class="toggle-list rng-controls-inline"></div>
+                <label class="rng-seed" id="rng-seed-label" hidden>
+                    <span>Manual seed</span>
+                    <input id="rng-seed" type="number" min="0" step="1" value="1">
+                </label>
+                <p class="rng-current-seed" id="rng-current-seed"></p>
+            </fieldset>
+            <div class="manual-actions">
+                <button id="apply-lineup" type="button">Apply lineup</button>
+                <button id="clear-lineup" type="button">Clear fields</button>
+                <button id="swap-lineup" type="button">Swap contestants</button>
+            </div>
+
+            <p class="active-settings" id="active-settings"></p>
+        </section>
+
+        <datalist id="unit-names"></datalist>
+        <datalist id="class-names"></datalist>
+        <datalist id="weapon-names"></datalist>
+        <datalist id="tile-names"></datalist>
+
+
+
+        <section class="settings" aria-labelledby="settings-title">
+            <div class="settings-heading">
+                <p class="section-label">Dev Controls</p>
+                <p>Changes apply to the next matchup or battle. These controls are temporary for development.</p>
+            </div>
+            <div class="settings-grid">
+                <fieldset>
+                    <legend>Debug output</legend>
+                    <div id="debug-controls" class="toggle-list"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Weapon options</legend>
+                    <div id="option-controls" class="toggle-list"></div>
+                    <p class="control-caption">Excluded weapon ranks</p>
+                    <div id="weapon-rank-filters" class="type-filter-grid"></div>
+                </fieldset>
+                <fieldset class="random-filters">
+                    <legend>Random selection filters</legend>
+                    <p class="control-caption">Weapon types</p>
+                    <div id="weapon-type-filters" class="type-filter-grid"></div>
+                    <p class="control-caption">Class types</p>
+                    <div id="class-type-filters" class="type-filter-grid"></div>
+                    <details class="filter-dropdown">
+                        <summary>Excluded classes</summary>
+                        <div id="class-exclusions" class="tile-exclusions"></div>
+                    </details>
+                    <label class="toggle dismounted-filter">
+                        <input id="include-dismounted" type="checkbox" checked>
+                        <span>Include dismounted classes</span>
+                    </label>
+                    <label class="toggle canonical-filter">
+                        <input id="use-canonical-classes" type="checkbox">
+                        <span>Canonical classes only</span>
+                    </label>
+                </fieldset>
+                <fieldset class="tile-settings">
+                    <legend>Tile filters</legend>
+                    <div id="tile-controls" class="toggle-list"></div>
+                    <details class="filter-dropdown">
+                        <summary>Excluded tiles</summary>
+                        <div id="tile-exclusions" class="tile-exclusions"></div>
+                    </details>
+                </fieldset>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="app.js"></script>
 </body>
+
 </html>
