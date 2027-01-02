@@ -84,8 +84,7 @@ if (!options.filterInfo) return;
 
 export function debugUnit(unit, label) {
   log(`========== ${label ?? "UNIT"} ==========`);
-  log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}`);
-
+  log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}${unit.illegal ? " (!)" : ""}`);
   // Final Product Unit Stats
   if (options.finalStats) {
     log(`--- Final Stats ---`);

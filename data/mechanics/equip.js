@@ -9,7 +9,8 @@ export function bestRank(a, b) {
   return rankValue(a) >= rankValue(b) ? a : b;
 }
 
-export const filters = { enablefilters: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
+export const filters = { enabled: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
+const strictFilters = { enabled: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
 
 export function setFilter(name, value) {
   filters[name] = value;
@@ -51,28 +52,29 @@ function toArray(value) {
 }
 
 // ---------- Can this fighter use this weapon? ----------
-export function canEquip(fighter, weapon) {
+export function canEquip(fighter, weapon, strict = false) {
+  const f = strict ? strictFilters : filters;
   const classRank = fighter.class[weapon.type.toLowerCase() + "Rank"];
   const unitRank = fighter.template.ranks?.[weapon.type];
 
-  if (!filters.enabled) return true;                       // everything is fair game
+  if (!f.enabled) return true;                       // everything is fair game
 
   // Broken weapons are never handed out
   if (weapon.name.startsWith("Broken")) return false;
 
   // The fighter must have some rank in this weapon type
-  if (!filters.bypassTypes && !classRank && !unitRank) return false;
+  if (!f.bypassTypes && !classRank && !unitRank) return false;
 
   // Locked weapons: only their listed units or classes
   if (weapon.rank === "*") {
-    if (filters.bypassLocks) return true;
+    if (f.bypassLocks) return true;
     const lock = lockByWeapon.get(weapon.name);
     if (!lock) return false;                                  // locked, but no owner listed
     return toArray(lock.unit).includes(fighter.name)
         || toArray(lock.class).includes(fighter.class.name);  // unit OR class match
   }
   // Normal weapons: the fighter's best rank must meet the weapon's rank
-  if (filters.bypassRanks) return true;
-  if (filters.bypassTypes && !classRank && !unitRank) return true;
+  if (f.bypassRanks) return true;
+  if (f.bypassTypes && !classRank && !unitRank) return true;
   return rankValue(bestRank(classRank, unitRank)) >= rankValue(weapon.rank);
 }

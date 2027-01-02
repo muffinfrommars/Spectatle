@@ -1,6 +1,6 @@
 import * as rng from './data/mechanics/rng.js';
 import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
-import { canEquip } from './data/mechanics/equip.js';
+import { canEquip, setFilter } from './data/mechanics/equip.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit, debugSeed, debugFilters } from './data/debug.js';
 
@@ -13,6 +13,11 @@ setDebugOption("ranks", false);
 setDebugOption("seedInfo", true);
 setDebugOption("verbose", true);
 setDebugOption("filterInfo", true);
+
+setFilter("enabled", true);
+setFilter("bypassTypes", false);
+setFilter("bypassRanks", false);
+setFilter("bypassLocks", false);
 
 const STAT_CAP = 20;
 const HP_CAP = 80;
@@ -245,6 +250,9 @@ function buildFighter(spec = {}) {
     }
     fighter.weapon = pickFrom(usable, undefined);
   }
+
+  fighter.illegal = !canEquip(fighter, fighter.weapon, true);
+
   // Initialize HP
   fighter.statHP = fighter.statBaseHP + fighter.class.statBaseHP;
   fighter.statMAXHP = fighter.statHP;
@@ -339,9 +347,9 @@ let FirstUnit = {
 };
 
 let SecondUnit = {
-  unit: 'Finn',
-  class: 'Duke Knight',
-  weapon: 'Iron Axe'
+  unit: null,
+  class: null,
+  weapon: null
 };
 
 rng.setRNG(1);          // daily
