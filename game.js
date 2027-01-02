@@ -1,6 +1,7 @@
 import * as rng from './data/mechanics/rng.js';
 import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
 import { canEquip, setFilter } from './data/mechanics/equip.js';
+import { applyTile, tileFilters, canStand } from './data/mechanics/terrain.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit, debugSeed, debugFilters } from './data/debug.js';
 
@@ -13,6 +14,7 @@ setDebugOption("ranks", false);
 setDebugOption("seedInfo", true);
 setDebugOption("verbose", true);
 setDebugOption("filterInfo", true);
+setDebugOption("tileInfo", true);
 
 setFilter("enabled", true);
 setFilter("bypassTypes", false);
@@ -153,6 +155,8 @@ function duel(a, b) {
   let defender = b;
   let roundNum = 1;
 
+  applyTile(a);
+  applyTile(b);
   applyMatchupModifiers(a, b);
 
   if (debuginfo) {
@@ -278,6 +282,20 @@ function buildFighter(spec = {}) {
     fighter[stat] += bonus[stat];
   }
 
+  if (tileFilters.enabled) {
+  const namedTile = spec.tile?.name ?? spec.tile;
+  if (namedTile) {
+    fighter.tile = pickFrom(tiles, namedTile);          // named: no filtering
+  } else {
+    const pool = tiles.filter(t =>
+      !tileFilters.excluded.includes(t.type) &&
+      !tileFilters.excluded.includes(t.name) &&
+      (tileFilters.allowIllegal || canStand(fighter, t)));
+    fighter.tile = pickFrom(pool, undefined);
+  }
+  fighter.illegalTile = !canStand(fighter, fighter.tile);
+}
+
   // Remove duplicate skills, if any
   fighter.skills = [...new Set([
     ...(fighter.skills ?? []),
@@ -341,9 +359,9 @@ function simulateDuels(spec1, spec2, iterations = 1) {
 }
 
 let FirstUnit = {
-  unit: 'Dalsin',
-  class: 'General',
-  weapon: 'Short Sword'
+  unit: null,
+  class: null,
+  weapon: null
 };
 
 let SecondUnit = {
@@ -355,4 +373,4 @@ let SecondUnit = {
 rng.setRNG(1);          // daily
 //rng.setRNG(2, 20261230);     // manual seed 123
 //rng.setRNG(0);
-simulateDuels(FirstUnit, SecondUnit, 10);
+simulateDuels(FirstUnit, SecondUnit, 1);

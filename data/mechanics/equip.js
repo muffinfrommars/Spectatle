@@ -63,7 +63,7 @@ export function canEquip(fighter, weapon, strict = false) {
   if (weapon.name.startsWith("Broken")) return false;
 
   // The fighter must have some rank in this weapon type
-  if (!f.bypassTypes && !classRank && !unitRank) return false;
+  if (!f.bypassTypes && !classRank ) return false;
 
   // Locked weapons: only their listed units or classes
   if (weapon.rank === "*") {

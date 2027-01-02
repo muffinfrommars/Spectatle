@@ -2,6 +2,7 @@ import { System } from './mechanics/rng.js'
 import { filters } from "./mechanics/equip.js";
 
 const options = {
+  verbose: true,
   finalStats: true,
   baseStats: true,
   classStats: true,
@@ -9,8 +10,8 @@ const options = {
   ranks: true,
   combat: true,
   seedInfo: true,
-  verbose: true,
-  filterInfo: true
+  filterInfo: true,
+  tileInfo: true
 };
 
 const STAT_LABELS = {
@@ -75,11 +76,20 @@ export function debugSeed() {
 }
 
 export function debugFilters() {
-if (!options.filterInfo) return;
+  if (!options.filterInfo) return;
   const list = Object.entries(filters)
     .map(([name, on]) => `${name}: ${on ? "ON" : "off"}`)
     .join(", ");
   log(`Filters: ${list}`);
+}
+
+export function debugTile(unit) {
+  if (!options.tileInfo || !unit.tile) return;
+  const list = Object.entries(unit.tile.bonus ?? {})
+    .filter(([, v]) => typeof v === "number")
+    .map(([s, v]) => `${v > 0 ? "+" : ""}${v} ${s.replace("stat", "")}`)
+    .join(", ");
+  log(`Tile: ${unit.tile.name} (${unit.tile.type})${list ? " | " + list : ""}${unit.illegalTile ? " (!)" : ""}`);
 }
 
 export function debugUnit(unit, label) {
@@ -182,4 +192,7 @@ export function debugUnit(unit, label) {
     log(`ATK: ${unit.statATK}${modNote(unit, "statATK")} | Hit: ${unit.statHit}${modNote(unit, "statHit")} | Avo: ${unit.statAvo}${modNote(unit, "statAvo")}`);
     log(`AS: ${unit.statAS} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
   }
+
+  debugTile(unit);
+
 }

@@ -32,14 +32,3 @@ export const tiles = [
     { id:26, type: "Mountain", name: "Mountain", bonus: {statAvo: 30, statDEF: 5}},
     { id:27, type: "Thicket", name: "Thicket", bonus: {statAvo: 40, statDEF: 5}}
 ];
-
-// All = All classes
-// All* = No Cav A
-// Indoor = Infantry/Armored Only
-// Water = Fliers, Pirates
-// Mountain = Infantry, Fliers, Cav B
-// Thicket = Fliers, Bandits
-
-// Cav A = Cavalier, Lance, Bow, Axe, Sword, Troubadour, BowF
-// Cav B = Knight Lord, Duke, Master, MasterF, Paladin, PaladinF,
-//         Arch, ArchF, Mage, MageF, Great, Ranger
