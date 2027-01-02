@@ -9,7 +9,7 @@ export function bestRank(a, b) {
   return rankValue(a) >= rankValue(b) ? a : b;
 }
 
-export const filters = { enabled: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
+export const filters = { enabled: true, bypassTypes: false, bypassRanks: false, bypassLocks: false, allowMirrors: false,};
 const strictFilters = { enabled: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
 
 export function setFilter(name, value) {

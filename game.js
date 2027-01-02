@@ -1,11 +1,11 @@
 import * as rng from './data/mechanics/rng.js';
 import { applyMatchupModifiers } from './data/mechanics/modifiers.js';
 import { canEquip, setFilter } from './data/mechanics/equip.js';
-import { applyTile, tileFilters, canStand } from './data/mechanics/terrain.js';
+import { applyTile, tileFilters, canStand, setTileFilter } from './data/mechanics/terrain.js';
 import { units, weapons, classes, tiles } from './data/tables/index.js';
 import { setDebugOption, log, debugUnit, debugSeed, debugFilters } from './data/debug.js';
 
-setDebugOption("finalStats", false);
+setDebugOption("finalStats", true);
 setDebugOption("baseStats", false);
 setDebugOption("classStats", false);
 setDebugOption("weapon", false);
@@ -20,6 +20,11 @@ setFilter("enabled", true);
 setFilter("bypassTypes", false);
 setFilter("bypassRanks", false);
 setFilter("bypassLocks", false);
+setFilter("allowMirrors", false);
+
+setTileFilter("enabled", true);
+setTileFilter("allowIllegal", false);
+setTileFilter("excluded", []);
 
 const STAT_CAP = 20;
 const HP_CAP = 80;
@@ -283,18 +288,18 @@ function buildFighter(spec = {}) {
   }
 
   if (tileFilters.enabled) {
-  const namedTile = spec.tile?.name ?? spec.tile;
-  if (namedTile) {
-    fighter.tile = pickFrom(tiles, namedTile);          // named: no filtering
-  } else {
-    const pool = tiles.filter(t =>
-      !tileFilters.excluded.includes(t.type) &&
-      !tileFilters.excluded.includes(t.name) &&
-      (tileFilters.allowIllegal || canStand(fighter, t)));
-    fighter.tile = pickFrom(pool, undefined);
+    const namedTile = spec.tile?.name ?? spec.tile;
+    if (namedTile) {
+      fighter.tile = pickFrom(tiles, namedTile);          // named: no filtering
+    } else {
+      const pool = tiles.filter(t =>
+        !tileFilters.excluded.includes(t.type) &&
+        !tileFilters.excluded.includes(t.name) &&
+        (tileFilters.allowIllegal || canStand(fighter, t)));
+      fighter.tile = pickFrom(pool, undefined);
+    }
+    fighter.illegalTile = !canStand(fighter, fighter.tile);
   }
-  fighter.illegalTile = !canStand(fighter, fighter.tile);
-}
 
   // Remove duplicate skills, if any
   fighter.skills = [...new Set([
@@ -339,7 +344,7 @@ function simulateDuels(spec1, spec2, iterations = 1) {
     let fighter2 = buildFighter(spec2);
 
     // Prevent accidental mirror matches
-    if (!spec1.unit && !spec2.unit) {
+    if (!spec1.unit && !spec2.unit && setFilter.allowMirrors) {
       while (fighter1.id === fighter2.id) {
         fighter2 = buildFighter(spec2);
       }
@@ -361,13 +366,15 @@ function simulateDuels(spec1, spec2, iterations = 1) {
 let FirstUnit = {
   unit: null,
   class: null,
-  weapon: null
+  weapon: null,
+  tile: 'Pillar'
 };
 
 let SecondUnit = {
   unit: null,
   class: null,
-  weapon: null
+  weapon: null,
+  tile: null
 };
 
 rng.setRNG(1);          // daily

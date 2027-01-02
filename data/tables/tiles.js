@@ -15,15 +15,15 @@ export const tiles = [
 
     { id:13, type: "Indoor", name: "Floor"},
     { id:14, type: "Indoor", name: "Throne", bonus: {statAvo: 30, statDEF: 10, healTile: true}},
-    { id:15, type: "Indoor", name: "Pillar", bonus: {statAvo: 30, statDEF: 2}},
+    { id:15, type: "Indoor", name: "Pillar", bonus: {statAvo: 20, statDEF: 2}},
     { id:16, type: "Indoor", name: "Magic Floor", bonus: {statMAG: 10}},
     { id:17, type: "Indoor", name: "Magic Circle", bonus: { statAvo: 20, statMAG: 10}},
 
-    { id:18, type: "Flier", name: "Peak", bonus: {statAvo: 40, statDEF: 5}},
-    { id:19, type: "Flier", name: "Wall", bonus: {statAvo: 20, statDEF: 5}},
-    { id:20, type: "Flier", name: "High Wall", bonus: {statAvo: 20, statDEF: 5}},
-    { id:21, type: "Flier", name: "Fence", bonus: {statAvo: 20, statDEF: 5}},
-    { id:22, type: "Flier", name: "Building", bonus: {statAvo: 20, statDEF: 5}},
+    { id:18, type: "Flying", name: "Peak", bonus: {statAvo: 40, statDEF: 5}},
+    { id:19, type: "Flying", name: "Wall", bonus: {statAvo: 20, statDEF: 5}},
+    { id:20, type: "Flying", name: "High Wall", bonus: {statAvo: 20, statDEF: 5}},
+    { id:21, type: "Flying", name: "Fence", bonus: {statAvo: 20, statDEF: 5}},
+    { id:22, type: "Flying", name: "Building", bonus: {statAvo: 20, statDEF: 5}},
 
     { id:23, type: "Water", name: "Sea", bonus: {statAvo: 20} },
     { id:24, type: "Water", name: "River", bonus: {statAvo: 20} },

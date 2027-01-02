@@ -14,7 +14,7 @@ const tileRules = {
     "All": c => true,
     "All*": c => !cavA.includes(c.name),
     "Indoor": c => c.type === "Infantry" || c.type === "Armored",
-    "Flier": c => c.type === "Flying",
+    "Flying": c => c.type === "Flying",
     "Water": c => c.type === "Flying" || c.name === "Pirate",
     "Mountain": c => c.type === "Infantry" || c.type === "Flying" || cavB.includes(c.name),
     "Thicket": c => c.type === "Flying" || c.name.startsWith("Brigand"),
@@ -28,10 +28,10 @@ export function applyTile(fighter) {
     const bonus = fighter.tile?.bonus;
     if (!bonus) return;
     for (const stat in bonus) {
+        if (typeof bonus[stat] !== "number") continue;      // skips healTile: true
+        addMod(fighter, stat, bonus[stat], fighter.tile.name);
         if (stat === "statMAG" && fighter.usesMag) {
             addMod(fighter, "statATK", bonus[stat], fighter.tile.name);
         }
-        if (typeof bonus[stat] !== "number") continue;      // skips healTile: true
-        addMod(fighter, stat, bonus[stat], fighter.tile.name);
     }
 }

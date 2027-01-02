@@ -21,7 +21,11 @@ const STAT_LABELS = {
   statSPD: "SPD",
   statLCK: "LCK",
   statDEF: "DEF",
-  statBLD: "BLD"
+  statBLD: "BLD",
+  statATK: "ATK",
+  statAvo: "Avo",
+  statHit: "Hit",
+  statAS: "AS"
 };
 
 const hiddenSkills = ["Mount", "MountMove", "Steal"];
@@ -87,22 +91,26 @@ export function debugTile(unit) {
   if (!options.tileInfo || !unit.tile) return;
   const list = Object.entries(unit.tile.bonus ?? {})
     .filter(([, v]) => typeof v === "number")
-    .map(([s, v]) => `${v > 0 ? "+" : ""}${v} ${s.replace("stat", "")}`)
+    .map(([stat, amount]) => {
+      const label = STAT_LABELS[stat] || stat.replace("stat", "");
+      return `${label}: ${amount > 0 ? "+" : ""}${amount}`;
+    })
     .join(", ");
-  log(`Tile: ${unit.tile.name} (${unit.tile.type})${list ? " | " + list : ""}${unit.illegalTile ? " (!)" : ""}`);
+  log(`Tile: ${unit.tile.name} ${list ? "| " + list : ""}${unit.illegalTile ? " (!)" : ""}`);
 }
 
 export function debugUnit(unit, label) {
   log(`========== ${label ?? "UNIT"} ==========`);
   log(`Name: ${unit.name} | Class: ${unit.class.name} | Weapon: ${unit.weapon.name}${unit.illegal ? " (!)" : ""}`);
+  debugTile(unit);
   // Final Product Unit Stats
   if (options.finalStats) {
     log(`--- Final Stats ---`);
     log(`HP: ${unit.statHP}/${unit.statMAXHP}`);
-    log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}`);
-    log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}`);
-    log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}`);
-    log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")} | Leadership: ${unit.statLEAD}`);
+    log(`STR: ${unit.statSTR}${bonusNote(unit, "statSTR")}${modNote(unit, "statSTR")} | MAG: ${unit.statMAG}${bonusNote(unit, "statMAG")}${modNote(unit, "statMAG")}`);
+    log(`SKL: ${unit.statSKL}${bonusNote(unit, "statSKL")}${modNote(unit, "statSKL")} | SPD: ${unit.statSPD}${bonusNote(unit, "statSPD")}${modNote(unit, "statSPD")}`);
+    log(`DEF: ${unit.statDEF}${bonusNote(unit, "statDEF")}${modNote(unit, "statDEF")} | BLD: ${unit.statBLD}${bonusNote(unit, "statBLD")}${modNote(unit, "statBLD")}`);
+    log(`LCK: ${unit.statLCK}${bonusNote(unit, "statLCK")}${modNote(unit, "statLCK")} | Leadership: ${unit.statLEAD}`);
 
     const skillLabels = [];
     for (const skill of unit.skills) {
@@ -192,7 +200,4 @@ export function debugUnit(unit, label) {
     log(`ATK: ${unit.statATK}${modNote(unit, "statATK")} | Hit: ${unit.statHit}${modNote(unit, "statHit")} | Avo: ${unit.statAvo}${modNote(unit, "statAvo")}`);
     log(`AS: ${unit.statAS} | Crit: ${unit.statCrit} | Crit Avo: ${unit.statCritAvo}`);
   }
-
-  debugTile(unit);
-
 }
