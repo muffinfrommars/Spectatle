@@ -152,6 +152,7 @@ function duel(a, b) {
 
   if (debuginfo) {
     debugSeed();
+    debugFilters();
     debugUnit(attacker, "ATTACKER");
     debugUnit(defender, "DEFENDER");
   }
@@ -340,7 +341,7 @@ let FirstUnit = {
 let SecondUnit = {
   unit: 'Finn',
   class: 'Duke Knight',
-  weapon: 'Iron Lance'
+  weapon: 'Iron Axe'
 };
 
 rng.setRNG(1);          // daily

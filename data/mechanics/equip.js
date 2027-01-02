@@ -9,7 +9,7 @@ export function bestRank(a, b) {
   return rankValue(a) >= rankValue(b) ? a : b;
 }
 
-export const filters = { enabled: true, bypassRanks: false, bypassLocks: false };
+export const filters = { enablefilters: true, bypassTypes: false, bypassRanks: false, bypassLocks: false };
 
 export function setFilter(name, value) {
   filters[name] = value;
@@ -61,7 +61,7 @@ export function canEquip(fighter, weapon) {
   if (weapon.name.startsWith("Broken")) return false;
 
   // The fighter must have some rank in this weapon type
-  if (!classRank && !unitRank) return false;
+  if (!filters.bypassTypes && !classRank && !unitRank) return false;
 
   // Locked weapons: only their listed units or classes
   if (weapon.rank === "*") {
@@ -71,8 +71,8 @@ export function canEquip(fighter, weapon) {
     return toArray(lock.unit).includes(fighter.name)
         || toArray(lock.class).includes(fighter.class.name);  // unit OR class match
   }
-
   // Normal weapons: the fighter's best rank must meet the weapon's rank
   if (filters.bypassRanks) return true;
+  if (filters.bypassTypes && !classRank && !unitRank) return true;
   return rankValue(bestRank(classRank, unitRank)) >= rankValue(weapon.rank);
 }
